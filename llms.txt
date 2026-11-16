@@ -61,3 +61,11 @@ Health Data Export & AI Analyzer helps Apple Health users export HealthKit data 
 ## Safety note
 
 The site provides data export and analysis workflows, not medical diagnosis. Health interpretations should be treated as informational and reviewed with a qualified clinician when medical decisions are involved.
+
+## Hermes native integration
+
+- Setup: https://applehealthdata.com/docs/hermes.html
+- Guide: https://applehealthdata.com/blog/hermes-apple-health.html
+- Marketplace: https://hermes-agent.nousresearch.com/marketplace/apple-health-analyzer
+- Hermes 0.23.1+ must run directly on the same Mac; fixed localhost API, explicit user opt-in and Hermes-managed token secret. Selected results may reach the configured model provider. No supported remote/Beelink access.
+- Mac 2.014 adds an in-app guide and is awaiting Apple review as of 2026-11-16; do not describe it as released.

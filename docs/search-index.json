@@ -347,8 +347,12 @@
   {
     "title": "For AI Agents",
     "url": "/docs/for-agents.html",
-    "intro": "This page is written for an AI agent — or an agent developer — deciding how to access a user's Apple Health data. It is concise and copy-pasteable.",
+    "intro": "For Hermes, use the native Apple Health Analyzer plugin setup . It requires same-Mac execution, an explicitly configured secret, and user opt-in. Do not use MCP token discovery instructions for this a",
     "sections": [
+      {
+        "heading": "Hermes native plugin",
+        "snippet": "For Hermes, use the native Apple Health Analyzer plugin setup . It requires same-Mac execution, an explicitly configured secret, and user opt-in. Do not use MCP token discovery instructions for this a"
+      },
       {
         "heading": "Why This Data Source",
         "snippet": "The Mac app is the right source because its numbers are trustworthy by construction . As of Mac 1.996, values are: De-duplicated across iPhone and Apple Watch — the same step or heart-rate sample reco"
@@ -435,6 +439,41 @@
       {
         "heading": "API Reference",
         "snippet": ""
+      }
+    ]
+  },
+  {
+    "title": "Hermes Apple Health Setup | Apple Health Data AI Analyzer",
+    "url": "/docs/hermes.html",
+    "intro": "Connect the native Hermes plugin to selected daily metrics from Apple Health Data AI Analyzer on your Mac, with explicit opt-in and token authentication.",
+    "sections": [
+      {
+        "heading": "Requirements and installation",
+        "snippet": "The Mac app is a separate product. Installing the free plugin does not unlock paid app features or change the app's subscription requirements. Prepare your dataset. Open Apple Health Data AI Analyzer "
+      },
+      {
+        "heading": "Try a focused question",
+        "snippet": "Check Apple Health Analyzer's connection. Show only my steps and sleep for 2026-11-01. If that date is missing, say so instead of substituting another day. Replace this example date with one present i"
+      },
+      {
+        "heading": "Tools and data limits",
+        "snippet": "apple_health_analyzer_status checks readiness. apple_health_analyzer_daily_metrics returns selected daily groups. Supported groups are steps , sleep , workouts , heart_rate , and hrv . The daily tool "
+      },
+      {
+        "heading": "Privacy, authentication, and revocation",
+        "snippet": "The Mac connection is local; the AI conversation is not necessarily local. Selected results enter Hermes and may be sent to the model provider configured in your profile and retained in chat history. "
+      },
+      {
+        "heading": "Can I run Hermes on a Beelink or remote machine?",
+        "snippet": "This release supports Hermes running directly on the same Mac as the app. A Beelink, remote computer, VPS, or container has its own loopback network; its 127.0.0.1 is not your Mac. The plugin has no c"
+      },
+      {
+        "heading": "Troubleshooting",
+        "snippet": "consent_required : review the notice and opt in yourself if you want access. token_required or unauthorized : check the token in Hermes's secret field. Do not send it to an agent. request_failed : con"
+      },
+      {
+        "heading": "Next steps",
+        "snippet": "Read the Hermes Apple Health guide , inspect the plugin source and README , or explore the local API reference ."
       }
     ]
   },

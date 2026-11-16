@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Apple Health Integration: Setup, Metrics and Privacy</title>
+    <meta name="description" content="Connect Hermes to Apple Health data on your Mac. Install the plugin, choose daily metrics, configure secure access, and understand privacy and same-Mac limits.">
+    <meta name="author" content="Keith Rumjahn">
+    
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://applehealthdata.com/blog/hermes-apple-health.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Hermes Apple Health Integration: Setup, Metrics and Privacy">
+    <meta property="og:description" content="Connect Hermes to Apple Health data on your Mac. Install the plugin, choose daily metrics, configure secure access, and understand privacy and same-Mac limits.">
+    <meta property="og:url" content="https://applehealthdata.com/blog/hermes-apple-health.html">
+    <meta property="og:image" content="https://applehealthdata.com/images/mac-app-screenshot-1.png">
+    
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #020617; color: #f8fafc; }
+        .mesh-gradient { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; background: radial-gradient(at 0% 0%, rgba(225, 29, 72, 0.12) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.12) 0px, transparent 50%); filter: blur(60px); }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.5rem; }
+        .content h2 { color: #fff; font-size: 1.875rem; font-weight: 800; margin-top: 3rem; margin-bottom: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.08); }
+        .content h3 { color: #e2e8f0; font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: .75rem; }
+        .content p, .content li { color: #cbd5e1; font-size: 1.08rem; line-height: 1.75; }
+        .content a { color: #fb7185; text-decoration: underline; }
+        .content ul, .content ol { padding-left: 1.4rem; margin: 1rem 0; }
+        .content li { margin: .55rem 0; }
+        .pill { display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .7rem; border:1px solid rgba(244,63,94,.25); border-radius:999px; background:rgba(244,63,94,.08); color:#fb7185; font-size:.9rem; font-weight:700; }
+        table { width:100%; border-collapse: collapse; margin: 1.5rem 0; overflow:hidden; border-radius:1rem; }
+        th, td { border:1px solid rgba(255,255,255,.08); padding: .9rem; text-align:left; color:#cbd5e1; vertical-align:top; }
+        th { color:#fff; background:rgba(255,255,255,.05); }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+        pre { background:#020617; border:1px solid rgba(255,255,255,.1); border-radius:1rem; padding:1rem; overflow-x:auto; color:#bae6fd; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+<link rel="stylesheet" href="/blog/editorial.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect Hermes to Apple Health data on your Mac", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "Keith Rumjahn"}, "mainEntityOfPage": "https://applehealthdata.com/blog/hermes-apple-health.html"}</script>
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+    <nav class="fixed w-full z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3 no-underline">
+                <div class="w-10 h-10 bg-gradient-to-tr from-rose-600 to-orange-500 rounded-xl flex items-center justify-center"><i data-lucide="activity" class="w-6 h-6 text-white"></i></div>
+                <span class="font-bold text-white">AppleHealthData.com</span>
+            </a>
+            <a href="/go/website.html?c=blog_hermes_apple_health" class="hidden sm:inline-flex bg-rose-600 text-white font-bold py-2 px-4 rounded-xl hover:bg-rose-700 no-underline">Download App</a>
+        </div>
+    </nav>
+    <main class="pt-32 pb-20 max-w-4xl mx-auto px-4 content"><header><p class="pill">Apple Health + AI agents</p><h1 class="text-4xl md:text-6xl font-extrabold text-white my-6 tracking-tight">How to connect Hermes to Apple Health data on your Mac</h1><p class="text-xl text-slate-300 leading-relaxed">Ask about your steps, sleep, workouts, heart rate, and HRV without handing an agent your entire Apple Health export.</p><p><time datetime="2026-11-16">November 16, 2026</time> · By Keith Rumjahn</p></header>
+<p><strong>Short answer:</strong> install the native Apple Health Analyzer plugin for Hermes, select an analyzed dataset in the Mac app, enable Local API, configure the token in Hermes's secret settings, and explicitly opt in. Hermes 0.23.1 or later must run on the same Mac. The connection is local, but selected results may reach your configured model provider.</p><p><strong>Release status, November 16, 2026:</strong> the Hermes marketplace plugin is available. Mac version <strong>2.014</strong>, which adds an in-app Hermes setup guide, has been submitted to Apple and is <strong>awaiting review</strong>. That guide is not yet an App Store release. The plugin uses the existing Local API; you can follow the setup below on a compatible Mac app version without the new guide.</p><h2>What the Hermes Apple Health plugin actually does</h2><p>Apple Health holds the measurements; an AI agent needs a controlled way to read them. This integration bridges an already analyzed dataset in the Mac app to Hermes. It does not sign in to Apple, access HealthKit directly, or upload your full export.xml to a model. You choose a date and a small set of metric groups instead.</p><p>The <a href="https://hermes-agent.nousresearch.com/marketplace/apple-health-analyzer">Apple Health Analyzer plugin is available in the Hermes marketplace</a>. It is a native adapter, not the separate health-analyzer-mcp package. You do not need to install an OpenClaw skill to use it.</p><h2>Set up Hermes with Apple Health data</h2><ol>
+<li><strong>Prepare your dataset.</strong> Open Apple Health Data AI Analyzer on your Mac. Import and analyze an Apple Health export, or follow the <a href="/docs/wifi-sync.html">iPhone-to-Mac sync guide</a>. In Integrations, select the intended analysis using <strong>Use Last Analysis</strong> or <strong>Use for Integrations</strong>, as offered by your app version. Confirm that it includes the date you want.</li>
+<li><strong>Enable Local API yourself.</strong> Keep the Mac app running. The plugin connects only to <code>http://127.0.0.1:8765</code>. Installing the plugin does not start the app or enable its API.</li>
+<li><strong>Install the native plugin.</strong> Use the <a href="https://hermes-agent.nousresearch.com/marketplace/apple-health-analyzer">Apple Health Analyzer marketplace listing</a>, or run the repository installation command below in your terminal. Hermes must be version 0.23.1 or later, running directly on the same Mac.</li>
+</ol>
+<pre><code>hermes plugins install krumjahn/apple-health-hermes</code></pre>
+<ol start="4">
+<li><strong>Set the secret outside chat.</strong> In Hermes Desktop, open <strong>Settings → Plugins</strong> and this plugin. Enter your Mac app local API token into the masked <strong>Mac app local API token</strong> field, backed by <code>APPLE_HEALTH_ANALYZER_TOKEN</code>. If the app offers only Copy Token Path, retrieve the token yourself and transfer it directly to that secret field. Never paste it into a conversation, prompt, screenshot, or tool argument. The plugin does not find or read token files for you. CLI users should use Hermes's supported profile secret configuration.</li>
+<li><strong>Review privacy and opt in.</strong> Turn on <strong>Allow health summaries in Hermes</strong> yourself only if you accept the data flow below. It defaults to off and is separate from enabling the plugin.</li>
+<li><strong>Enable the plugin and start a new conversation.</strong> Ask Hermes to check Apple Health Analyzer's connection first. Then request one explicit date and only the metric groups you need.</li>
+</ol><p>For error codes and the complete reference, bookmark the <a href="/docs/hermes.html">Hermes setup documentation</a>.</p><h2>Three useful questions to start with</h2><p>Replace the example date with a date in your dataset. Start narrow, then request another group only if needed.</p><pre><code>Show only my steps for 2026-11-01 and the available seven-day baseline.
+Show my sleep duration for 2026-11-01. Keep missing data as missing.
+Show my heart rate and HRV for 2026-11-01, with units.
+Describe the recorded numbers, not a diagnosis.</code></pre><p>These are example prompts, not claims about a user's results. If you want to compare two days, request each date explicitly and have Hermes distinguish the returned observations from its interpretation. A change in HRV or sleep alone does not explain its cause.</p><h2>Which Apple Health metrics can Hermes read?</h2><p>Supported groups are <code>steps</code>, <code>sleep</code>, <code>workouts</code>, <code>heart_rate</code>, and <code>hrv</code>. The daily tool accepts one explicit <code>YYYY-MM-DD</code> date and selected groups. It includes available seven-day baselines and deltas with units. Sleep is in hours, workout duration in minutes, heart rate in beats per minute, and HRV in milliseconds (SDNN).</p>
+<p>Missing values remain <code>null</code>, not zero. A baseline does not guarantee seven complete days of measurements. Dates follow the dataset calendar. If the app falls back to a different date, the plugin withholds health values and returns <code>date_unavailable</code>. The plugin does not sync data or fetch a fresh Apple Health export.</p>
+<p>These are recorded summaries, not diagnosis or treatment advice. The plugin does not return recovery scores, narrative signals, workout types, sleep times, or unselected metrics.</p><h2>Is this fully local AI?</h2><p>The Mac connection is local; the AI conversation is not necessarily local. Selected results enter Hermes and may be sent to the model provider configured in your profile and retained in chat history. Review provider and retention settings before opting in. Keep the profile private: anyone who can invoke its tools may request your summaries. Do not enable health access in a shared chat or gateway.</p>
+<p>The plugin makes read-only requests to the app, temporarily receives its daily summary, and returns only the selected numeric groups to Hermes. It does not directly access HealthKit or iCloud, upload your XML export, or create a health database. This does not mean Hermes or its provider cannot retain the returned results.</p>
+<p>To stop future access, turn <strong>Allow health summaries in Hermes</strong> off. Every call rechecks consent. You can also disable or remove the plugin, remove its secret, or turn off Local API in the Mac app. Revoking access does not erase past conversations or provider copies.</p><h2>Can Hermes on a Beelink read the Mac app?</h2><p>This release supports Hermes running directly on the same Mac as the app. A Beelink, remote computer, VPS, or container has its own loopback network; its <code>127.0.0.1</code> is not your Mac. The plugin has no configurable remote host or port. A tunnel would be a separate, untested setup, not supported remote access. Do not expose the health API publicly to work around this limitation.</p><h2>Why does today show no data?</h2><p>The plugin reads the selected analysis, not a live HealthKit stream. Your dataset may be old, the selected date may not exist, or a device may not have recorded a metric. Refresh your export or sync workflow, analyze it in the Mac app, and select that dataset for integrations. Do not interpret a missing value as a zero or a health finding.</p><h2>Does Mac 2.014 need to be released first?</h2><p>No: the marketplace plugin uses the app's existing local API. Mac 2.014 adds a dedicated Hermes setup guide, and that update is awaiting Apple review as of this article's publication. Follow the web guide on a compatible app version rather than looking for a guide that has not shipped yet.</p><h2>Start with the smallest useful summary</h2><p>Keep Hermes on the same Mac, use a private profile, and ask for only the groups needed to answer your question. You can turn access off again after the conversation. Read <a href="/docs/hermes.html">the setup guide</a>, <a href="https://github.com/krumjahn/apple-health-hermes">the plugin's source and security disclosure</a>, and <a href="/docs/getting-started.html">how to prepare your first Apple Health dataset</a>.</p></main>
+    <footer class="py-10 border-t border-white/10 text-center text-slate-500 text-sm">&copy; 2026 Keith Rumjahn. Privacy-first Apple Health analysis.        <div class="mt-6 flex justify-center"><div google-add-preferred-source-btn data-theme="dark" data-lang="en"></div></div>
+</footer>
+    <script>lucide.createIcons();</script>
+<div class="vividsites-credit"><a href="https://www.vividsites.app/" target="_blank" rel="noopener">Made by VividSites ↗</a></div>
+</body>
+</html>

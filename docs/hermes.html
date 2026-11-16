@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Apple Health Setup | Apple Health Data AI Analyzer</title>
+    <meta name="description" content="Install the Hermes Apple Health plugin: same-Mac setup, selected daily metrics, token authentication, explicit consent, privacy, and troubleshooting.">
+    <link rel="canonical" href="https://applehealthdata.com/docs/hermes.html">
+    <meta name="apple-itunes-app" content="app-id=6749297170">
+    <meta name="robots" content="index,follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Apple Health Data AI Analyzer">
+    <meta property="og:url" content="https://applehealthdata.com/docs/hermes.html">
+    <meta property="og:title" content="Hermes Apple Health Setup | Apple Health Data AI Analyzer">
+    <meta property="og:description" content="Install the Hermes Apple Health plugin: same-Mac setup, selected daily metrics, token authentication, explicit consent, privacy, and troubleshooting.">
+    <meta property="og:image" content="https://applehealthdata.com/images/mac-app-screenshot-1.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root { --glass-border: rgba(255, 255, 255, 0.08); --glass-bg: rgba(255, 255, 255, 0.03); }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Sidebar */
+        .docs-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: #0f172a;
+            border-right: 1px solid var(--glass-border);
+            overflow-y: auto;
+            z-index: 40;
+            transition: transform 0.3s ease;
+        }
+
+        .docs-sidebar a {
+            display: block;
+            padding: 8px 16px 8px 24px;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            margin: 1px 8px;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+
+        .docs-sidebar a:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .docs-sidebar a.active {
+            color: #fff;
+            background: rgba(244, 63, 94, 0.15);
+            border-left: 2px solid #f43f5e;
+            padding-left: 22px;
+        }
+
+        .docs-sidebar .section-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            padding: 20px 24px 6px;
+        }
+
+        /* Main content */
+        .docs-main {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        /* Mobile sidebar toggle */
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            background: #f43f5e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .docs-sidebar {
+                transform: translateX(-100%);
+            }
+            .docs-sidebar.open {
+                transform: translateX(0);
+            }
+            .docs-main {
+                margin-left: 0;
+            }
+            .sidebar-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Content styles */
+        .doc-content h1 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; color: #fff; }
+        .doc-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.75rem; color: #fff; padding-bottom: 0.5rem; border-bottom: 1px solid var(--glass-border); }
+        .doc-content h3 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #e2e8f0; }
+        .doc-content p { color: #94a3b8; line-height: 1.75; margin-bottom: 1rem; }
+        .doc-content ul, .doc-content ol { color: #94a3b8; margin-bottom: 1rem; padding-left: 1.5rem; }
+        .doc-content li { margin-bottom: 0.5rem; line-height: 1.6; }
+        .doc-content strong { color: #e2e8f0; }
+        .doc-content code { font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: #f0abfc; }
+        .doc-content pre { background: #0c0a09; border: 1px solid var(--glass-border); border-radius: 8px; padding: 16px; overflow-x: auto; margin-bottom: 1rem; }
+        .doc-content pre code { background: none; padding: 0; color: #a5f3fc; }
+        .doc-content a { color: #f43f5e; text-decoration: underline; text-underline-offset: 2px; }
+        .doc-content a:hover { color: #fb7185; }
+        .doc-content table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+        .doc-content th { text-align: left; padding: 10px 12px; border-bottom: 2px solid #1e293b; color: #e2e8f0; font-size: 0.85rem; font-weight: 600; }
+        .doc-content td { padding: 10px 12px; border-bottom: 1px solid #1e293b; color: #94a3b8; font-size: 0.875rem; }
+        .doc-content blockquote { border-left: 3px solid #f43f5e; padding: 12px 16px; margin: 1rem 0; background: rgba(244, 63, 94, 0.05); border-radius: 0 8px 8px 0; }
+        .doc-content blockquote p { color: #cbd5e1; margin-bottom: 0; }
+
+        .doc-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 0.2s;
+        }
+        .doc-card:hover { border-color: rgba(244, 63, 94, 0.3); }
+
+        /* Search */
+        .docs-search {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #e2e8f0;
+            width: 100%;
+            font-size: 0.875rem;
+            outline: none;
+        }
+        .docs-search::placeholder { color: #475569; }
+        .docs-search:focus { border-color: #f43f5e; }
+        .search-results { position:absolute; left:8px; right:8px; top:100%; margin-top:4px; background:#0f172a; border:1px solid rgba(255,255,255,0.12); border-radius:8px; overflow:hidden; z-index:100; max-height:360px; overflow-y:auto; }
+        .search-results a { display:block; padding:10px 14px; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.06); }
+        .search-results a:last-child { border-bottom:none; }
+        .search-results a:hover { background:rgba(255,255,255,0.06); }
+        .search-result-title { color:#e2e8f0; font-size:0.875rem; font-weight:600; }
+        .search-result-section { color:#94a3b8; font-size:0.75rem; margin-top:1px; }
+        .search-result-snippet { color:#64748b; font-size:0.75rem; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .search-no-results { padding:12px 14px; color:#64748b; font-size:0.875rem; }
+    </style>
+
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMQRLT4VS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8SMQRLT4VS');
+    </script>
+    <!-- Modern Web Guidance: Performance — preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+          onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="/styles/apple-site.css" data-health-site-theme="apple-dark">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="docs-sidebar" id="sidebar">
+        <div class="p-4 border-b border-white/5">
+            <a href="/" class="flex items-center gap-2 text-white no-underline mb-3">
+                <div class="w-8 h-8 bg-gradient-to-tr from-rose-600 to-orange-500 rounded-lg flex items-center justify-center">
+                    <i data-lucide="activity" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="font-bold text-sm">Health Data Docs</span>
+            </a>
+            <div style="position:relative">
+            <input type="text" class="docs-search" placeholder="Search docs..." id="docs-search" autocomplete="off">
+            <div class="search-results" id="search-results" style="display:none"></div>
+          </div>
+        </div>
+
+        <nav class="py-3" id="docs-nav">
+<a href="/docs/new-interface-preview.html">New interface (preview)</a>
+            <div class="section-label">Overview</div>
+            <a href="/docs/">Welcome</a>
+            <a href="/docs/getting-started.html">Getting Started</a>
+
+            <div class="section-label">iPhone App</div>
+            <a href="/docs/export-health-data.html">Export Apple Health Data</a>
+            <a href="/docs/wifi-sync.html">iPhone-to-Mac Sync</a>
+            <a href="/docs/widgets.html">Home Screen Widget</a>
+
+            <div class="section-label">Mac App</div>
+            <a href="/docs/mac-app.html">Mac App Overview</a>
+            <a href="/docs/convert-tool.html">Convert XML to CSV/JSON/XLSX</a>
+            <a href="/docs/ai-analysis.html">AI Analysis</a>
+            <a href="/docs/backup.html">Apple Health Backup</a>
+
+            <div class="section-label">Sync Destinations</div>
+            <a href="/docs/sync-dropbox.html">Dropbox</a>
+            <a href="/docs/sync-nextcloud.html">Nextcloud / WebDAV</a>
+            <a href="/docs/sync-home-assistant.html">Home Assistant</a>
+            <a href="/docs/sync-rest-api.html">REST API / Webhook</a>
+
+            <div class="section-label">Integrations</div>
+            <a href="/docs/mcp-server.html">MCP Server (Claude, Cursor)</a>
+            <a href="/docs/openclaw.html">OpenClaw Integration</a>
+            <a href="/docs/hermes.html" class="active">Hermes Integration</a>
+            <a href="/docs/api-reference.html">API Reference</a>
+            <a href="/docs/workflows.html">Workflows & Automation</a>
+            <a href="/docs/prompts.html">Prompt Library</a>
+
+            <div class="section-label">Resources</div>
+            <a href="/docs/changelog.html">Changelog</a>
+            <a href="/go/website.html?c=docs_openclaw_nav" target="_blank" rel="noopener">Download App</a>
+            <a href="https://github.com/krumjahn/applehealth" target="_blank">GitHub (Open Source)</a>
+        </nav>
+    </aside>
+
+    <!-- Mobile toggle -->
+    <button aria-label="Open documentation navigation" class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="docs-main"><div class="max-w-3xl mx-auto px-6 py-16"><div class="doc-content"><h1>Hermes + Apple Health setup</h1><p>Connect the native Hermes plugin to selected daily metrics from Apple Health Data AI Analyzer on your Mac, with explicit opt-in and token authentication.</p><p><strong>Release status, November 16, 2026:</strong> the Hermes marketplace plugin is available. Mac version <strong>2.014</strong>, which adds an in-app Hermes setup guide, has been submitted to Apple and is <strong>awaiting review</strong>. That guide is not yet an App Store release. The plugin uses the existing Local API; you can follow the setup below on a compatible Mac app version without the new guide.</p><h2>Requirements and installation</h2><p>The Mac app is a separate product. Installing the free plugin does not unlock paid app features or change the app's subscription requirements.</p><ol>
+<li><strong>Prepare your dataset.</strong> Open Apple Health Data AI Analyzer on your Mac. Import and analyze an Apple Health export, or follow the <a href="/docs/wifi-sync.html">iPhone-to-Mac sync guide</a>. In Integrations, select the intended analysis using <strong>Use Last Analysis</strong> or <strong>Use for Integrations</strong>, as offered by your app version. Confirm that it includes the date you want.</li>
+<li><strong>Enable Local API yourself.</strong> Keep the Mac app running. The plugin connects only to <code>http://127.0.0.1:8765</code>. Installing the plugin does not start the app or enable its API.</li>
+<li><strong>Install the native plugin.</strong> Use the <a href="https://hermes-agent.nousresearch.com/marketplace/apple-health-analyzer">Apple Health Analyzer marketplace listing</a>, or run the repository installation command below in your terminal. Hermes must be version 0.23.1 or later, running directly on the same Mac.</li>
+</ol>
+<pre><code>hermes plugins install krumjahn/apple-health-hermes</code></pre>
+<ol start="4">
+<li><strong>Set the secret outside chat.</strong> In Hermes Desktop, open <strong>Settings → Plugins</strong> and this plugin. Enter your Mac app local API token into the masked <strong>Mac app local API token</strong> field, backed by <code>APPLE_HEALTH_ANALYZER_TOKEN</code>. If the app offers only Copy Token Path, retrieve the token yourself and transfer it directly to that secret field. Never paste it into a conversation, prompt, screenshot, or tool argument. The plugin does not find or read token files for you. CLI users should use Hermes's supported profile secret configuration.</li>
+<li><strong>Review privacy and opt in.</strong> Turn on <strong>Allow health summaries in Hermes</strong> yourself only if you accept the data flow below. It defaults to off and is separate from enabling the plugin.</li>
+<li><strong>Enable the plugin and start a new conversation.</strong> Ask Hermes to check Apple Health Analyzer's connection first. Then request one explicit date and only the metric groups you need.</li>
+</ol><h2>Try a focused question</h2><pre><code>Check Apple Health Analyzer's connection.
+Show only my steps and sleep for 2026-11-01.
+If that date is missing, say so instead of substituting another day.</code></pre><p>Replace this example date with one present in your own dataset. Connection status returns app identity/version and dataset readiness, not health values. Even status requires the plugin opt-in.</p><h2>Tools and data limits</h2><p><code>apple_health_analyzer_status</code> checks readiness. <code>apple_health_analyzer_daily_metrics</code> returns selected daily groups.</p><p>Supported groups are <code>steps</code>, <code>sleep</code>, <code>workouts</code>, <code>heart_rate</code>, and <code>hrv</code>. The daily tool accepts one explicit <code>YYYY-MM-DD</code> date and selected groups. It includes available seven-day baselines and deltas with units. Sleep is in hours, workout duration in minutes, heart rate in beats per minute, and HRV in milliseconds (SDNN).</p>
+<p>Missing values remain <code>null</code>, not zero. A baseline does not guarantee seven complete days of measurements. Dates follow the dataset calendar. If the app falls back to a different date, the plugin withholds health values and returns <code>date_unavailable</code>. The plugin does not sync data or fetch a fresh Apple Health export.</p>
+<p>These are recorded summaries, not diagnosis or treatment advice. The plugin does not return recovery scores, narrative signals, workout types, sleep times, or unselected metrics.</p><h2>Privacy, authentication, and revocation</h2><p>The Mac connection is local; the AI conversation is not necessarily local. Selected results enter Hermes and may be sent to the model provider configured in your profile and retained in chat history. Review provider and retention settings before opting in. Keep the profile private: anyone who can invoke its tools may request your summaries. Do not enable health access in a shared chat or gateway.</p>
+<p>The plugin makes read-only requests to the app, temporarily receives its daily summary, and returns only the selected numeric groups to Hermes. It does not directly access HealthKit or iCloud, upload your XML export, or create a health database. This does not mean Hermes or its provider cannot retain the returned results.</p>
+<p>To stop future access, turn <strong>Allow health summaries in Hermes</strong> off. Every call rechecks consent. You can also disable or remove the plugin, remove its secret, or turn off Local API in the Mac app. Revoking access does not erase past conversations or provider copies.</p><p>The plugin calls <code>/openclaw/status</code> without a token and <code>/openclaw/daily-brief?date=YYYY-MM-DD</code> with the <code>X-Health-Analyzer-Token</code> header. These endpoint names are reused by the native Hermes adapter; you do not need the OpenClaw skill or the broader MCP server.</p><h2>Can I run Hermes on a Beelink or remote machine?</h2><p>This release supports Hermes running directly on the same Mac as the app. A Beelink, remote computer, VPS, or container has its own loopback network; its <code>127.0.0.1</code> is not your Mac. The plugin has no configurable remote host or port. A tunnel would be a separate, untested setup, not supported remote access. Do not expose the health API publicly to work around this limitation.</p><h2>Troubleshooting</h2><ul>
+<li><code>consent_required</code>: review the notice and opt in yourself if you want access.</li>
+<li><code>token_required</code> or <code>unauthorized</code>: check the token in Hermes's secret field. Do not send it to an agent.</li>
+<li><code>request_failed</code>: confirm the Mac app is running, Local API is enabled, and Hermes runs directly on the same Mac.</li>
+<li><code>dataset_unavailable</code>: select an analyzed integration dataset in the app.</li>
+<li><code>date_unavailable</code>: choose a date actually present in the selected dataset.</li>
+<li><code>invalid_response</code>: check app/plugin compatibility; do not bypass validation or share raw health responses.</li></ul>
+<p>When reporting issues, share versions and error codes, not tokens or health records.</p>
+<h2>Next steps</h2><p>Read the <a href="/blog/hermes-apple-health.html">Hermes Apple Health guide</a>, inspect the <a href="https://github.com/krumjahn/apple-health-hermes">plugin source and README</a>, or explore the <a href="/docs/api-reference.html">local API reference</a>.</p></div></div></main>
+
+    <script>
+        let searchIndex = null;
+
+        async function loadIndex() {
+          if (searchIndex) return searchIndex;
+          const r = await fetch('/docs/search-index.json');
+          searchIndex = await r.json();
+          return searchIndex;
+        }
+
+        function highlight(text, q) {
+          if (!q) return text;
+          var escaped = q.replace(/[-.*+?^${}()|[\]\\]/g, '\\$&');
+          var re = new RegExp('(' + escaped + ')', 'gi');
+          return text.replace(re, '<mark style="background:rgba(244,63,94,0.25);color:#fda4af;border-radius:2px">$1</mark>');
+        }
+        const searchInput = document.getElementById('docs-search');
+        const resultsBox = document.getElementById('search-results');
+
+        searchInput.addEventListener('input', async function() {
+          const q = this.value.trim().toLowerCase();
+          const nav = document.getElementById('docs-nav');
+
+          if (!q) {
+            resultsBox.style.display = 'none';
+            nav.style.display = '';
+            return;
+          }
+
+          nav.style.display = 'none';
+          resultsBox.style.display = 'block';
+
+          const index = await loadIndex();
+          const results = [];
+
+          for (const page of index) {
+            if (page.title.toLowerCase().includes(q)) {
+              results.push({ url: page.url, title: page.title, section: '', snippet: page.intro });
+              continue;
+            }
+            for (const s of page.sections) {
+              const inHeading = s.heading.toLowerCase().includes(q);
+              const inSnippet = s.snippet.toLowerCase().includes(q);
+              if (inHeading || inSnippet) {
+                results.push({ url: page.url, title: page.title, section: s.heading, snippet: s.snippet });
+                break;
+              }
+            }
+          }
+
+          if (results.length === 0) {
+            resultsBox.innerHTML = '<div class="search-no-results">No results for &quot;' + this.value + '&quot;</div>';
+            return;
+          }
+
+          resultsBox.innerHTML = results.slice(0, 8).map(r => {
+            const sectionHtml = r.section ? '<div class="search-result-section">' + highlight(r.section, this.value.trim()) + '</div>' : '';
+            const snippetHtml = r.snippet ? '<div class="search-result-snippet">' + highlight(r.snippet.slice(0, 120), this.value.trim()) + '</div>' : '';
+            return '<a href="' + r.url + '"><div class="search-result-title">' + highlight(r.title, this.value.trim()) + '</div>' + sectionHtml + snippetHtml + '</a>';
+          }).join('');
+        }.bind(searchInput));
+
+        document.addEventListener('click', function(e) {
+          if (!e.target.closest('#search-results') && !e.target.closest('#docs-search')) {
+            resultsBox.style.display = 'none';
+            if (!searchInput.value.trim()) {
+              document.getElementById('docs-nav').style.display = '';
+            }
+          }
+        });
+
+        searchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            this.value = '';
+            resultsBox.style.display = 'none';
+            document.getElementById('docs-nav').style.display = '';
+          }
+        });
+
+        lucide.createIcons();
+    </script>
+<div class="hd-site-credit"><a href="https://www.vividsites.app/" target="_blank" rel="noopener">Made by VividSites <span aria-hidden="true">↗</span></a></div>
+</body>
+</html>
