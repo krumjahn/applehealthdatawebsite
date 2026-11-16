@@ -13,7 +13,15 @@
     <meta property="og:title" content="Hermes Apple Health Integration: Setup, Metrics and Privacy">
     <meta property="og:description" content="Connect Hermes to Apple Health data on your Mac. Install the plugin, choose daily metrics, configure secure access, and understand privacy and same-Mac limits.">
     <meta property="og:url" content="https://applehealthdata.com/blog/hermes-apple-health.html">
-    <meta property="og:image" content="https://applehealthdata.com/images/mac-app-screenshot-1.png">
+    <meta property="og:image" content="https://applehealthdata.com/images/blog/hermes-apple-health.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Apple Health Data and Hermes connected with permission to share selected metric groups.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hermes Apple Health Integration: Setup, Metrics and Privacy">
+    <meta name="twitter:description" content="Connect Hermes to selected Apple Health summaries on your Mac, with explicit permission.">
+    <meta name="twitter:image" content="https://applehealthdata.com/images/blog/hermes-apple-health.png">
+    <meta name="twitter:image:alt" content="Apple Health Data and Hermes connected with permission to share selected metric groups.">
     
 
 
@@ -36,12 +44,16 @@
         th { color:#fff; background:rgba(255,255,255,.05); }
         code, pre { font-family: 'JetBrains Mono', monospace; }
         pre { background:#020617; border:1px solid rgba(255,255,255,.1); border-radius:1rem; padding:1rem; overflow-x:auto; color:#bae6fd; }
+        .hermes-hero { margin: 2rem 0 2.5rem; }
+        .hermes-hero img { display: block; width: 100%; height: auto; border: 1px solid #2c2d34; border-radius: 20px; }
+        .hermes-hero figcaption { margin-top: .8rem; color: #a1a1a6; font-size: .875rem; line-height: 1.6; }
+        @media (max-width: 640px) { .hermes-hero { margin-top: 1.5rem; } .hermes-hero img { border-radius: 12px; } }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <link rel="stylesheet" href="/blog/editorial.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect Hermes to Apple Health data on your Mac", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "Keith Rumjahn"}, "mainEntityOfPage": "https://applehealthdata.com/blog/hermes-apple-health.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect Hermes to Apple Health data on your Mac", "image": "https://applehealthdata.com/images/blog/hermes-apple-health.png", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "Keith Rumjahn"}, "mainEntityOfPage": "https://applehealthdata.com/blog/hermes-apple-health.html"}</script>
 </head>
 <body>
     <div class="mesh-gradient"></div>
@@ -55,6 +67,10 @@
         </div>
     </nav>
     <main class="pt-32 pb-20 max-w-4xl mx-auto px-4 content"><header><p class="pill">Apple Health + AI agents</p><h1 class="text-4xl md:text-6xl font-extrabold text-white my-6 tracking-tight">How to connect Hermes to Apple Health data on your Mac</h1><p class="text-xl text-slate-300 leading-relaxed">Ask about your steps, sleep, workouts, heart rate, and HRV without handing an agent your entire Apple Health export.</p><p><time datetime="2026-11-16">November 16, 2026</time> · By Keith Rumjahn</p></header>
+<figure class="hermes-hero">
+    <img src="/images/blog/hermes-apple-health.svg" width="1200" height="630" fetchpriority="high" decoding="async" alt="A coral health pulse connects to an amber wing representing Hermes. A permission check joins them, with steps, sleep, and heart rate shown as selected metric groups. Conceptual illustration, not app screenshots or personal health data.">
+    <figcaption>You choose the summaries. Hermes connects to the app on the same Mac with authentication and explicit opt-in. Selected results may reach your configured model provider.</figcaption>
+</figure>
 <p><strong>Short answer:</strong> install the native Apple Health Analyzer plugin for Hermes, select an analyzed dataset in the Mac app, enable Local API, configure the token in Hermes's secret settings, and explicitly opt in. Hermes 0.23.1 or later must run on the same Mac. The connection is local, but selected results may reach your configured model provider.</p><p><strong>Release status, November 16, 2026:</strong> the Hermes marketplace plugin is available. Mac version <strong>2.014</strong>, which adds an in-app Hermes setup guide, has been submitted to Apple and is <strong>awaiting review</strong>. That guide is not yet an App Store release. The plugin uses the existing Local API; you can follow the setup below on a compatible Mac app version without the new guide.</p><h2>What the Hermes Apple Health plugin actually does</h2><p>Apple Health holds the measurements; an AI agent needs a controlled way to read them. This integration bridges an already analyzed dataset in the Mac app to Hermes. It does not sign in to Apple, access HealthKit directly, or upload your full export.xml to a model. You choose a date and a small set of metric groups instead.</p><p>The <a href="https://hermes-agent.nousresearch.com/marketplace/apple-health-analyzer">Apple Health Analyzer plugin is available in the Hermes marketplace</a>. It is a native adapter, not the separate health-analyzer-mcp package. You do not need to install an OpenClaw skill to use it.</p><h2>Set up Hermes with Apple Health data</h2><ol>
 <li><strong>Prepare your dataset.</strong> Open Apple Health Data AI Analyzer on your Mac. Import and analyze an Apple Health export, or follow the <a href="/docs/wifi-sync.html">iPhone-to-Mac sync guide</a>. In Integrations, select the intended analysis using <strong>Use Last Analysis</strong> or <strong>Use for Integrations</strong>, as offered by your app version. Confirm that it includes the date you want.</li>
 <li><strong>Enable Local API yourself.</strong> Keep the Mac app running. The plugin connects only to <code>http://127.0.0.1:8765</code>. Installing the plugin does not start the app or enable its API.</li>

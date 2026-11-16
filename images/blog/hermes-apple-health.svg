@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <title>Apple Health Data connects to Hermes</title>
+  <desc>An original conceptual illustration: a coral health pulse and an amber wing are joined by a blue connection, above selected steps, sleep and heart-rate metric groups. No personal health measurements are shown.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#17191f"/><stop offset=".55" stop-color="#090b10"/><stop offset="1" stop-color="#17130f"/></linearGradient>
+    <radialGradient id="roseGlow"><stop stop-color="#fb526b" stop-opacity=".24"/><stop offset="1" stop-color="#fb526b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="amberGlow"><stop stop-color="#ffb261" stop-opacity=".2"/><stop offset="1" stop-color="#ffb261" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pulse" x1="241" y1="210" x2="409" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#ffa1b1"/><stop offset="1" stop-color="#ff496c"/></linearGradient>
+    <linearGradient id="wing" x1="784" y1="340" x2="963" y2="198" gradientUnits="userSpaceOnUse"><stop stop-color="#fc8051"/><stop offset="1" stop-color="#ffe0a2"/></linearGradient>
+    <linearGradient id="bridge" x1="413" y1="277" x2="790" y2="277" gradientUnits="userSpaceOnUse"><stop stop-color="#fb7185"/><stop offset=".48" stop-color="#7cbaff"/><stop offset="1" stop-color="#ffc684"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#282a33"/><stop offset="1" stop-color="#111217"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="11"/></filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dy="20" stdDeviation="20" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="24" fill="url(#background)"/>
+  <ellipse cx="315" cy="258" rx="330" ry="270" fill="url(#roseGlow)"/>
+  <ellipse cx="895" cy="262" rx="330" ry="270" fill="url(#amberGlow)"/>
+  <g stroke="#fff" stroke-opacity=".045">
+    <ellipse cx="600" cy="277" rx="514" ry="181"/>
+    <ellipse cx="600" cy="277" rx="570" ry="229"/>
+    <path d="M120 277H1080M600 65V565"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+    <text x="600" y="82" text-anchor="middle" fill="#c7c9d2" font-size="20" font-weight="500" letter-spacing="5">A MORE PERSONAL AGENT</text>
+    <path d="M408 277H792" stroke="url(#bridge)" stroke-width="15" stroke-opacity=".4" filter="url(#soft)"/>
+    <path d="M408 277H792" stroke="url(#bridge)" stroke-width="2"/>
+    <path d="M451 277h10m278 0h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <g filter="url(#shadow)">
+      <rect x="214" y="165" width="224" height="224" rx="55" fill="url(#tile)" stroke="url(#edge)"/>
+      <rect x="762" y="165" width="224" height="224" rx="55" fill="url(#tile)" stroke="url(#edge)"/>
+    </g>
+    <!-- Original pulse and wing motifs, not Apple or Hermes logos. -->
+    <path d="M251 281h35l20-49 30 94 23-59 14 14h28" stroke="url(#pulse)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M802 326c35-52 75-93 145-112-11 39-40 66-77 79l-16 30-25 13 8-28-35 18Z" fill="url(#wing)"/>
+    <path d="m837 308 77-64m-46 37 43-2m-28-17 40-2" stroke="#381c15" stroke-opacity=".48" stroke-width="4" stroke-linecap="round"/>
+    <g>
+      <circle cx="600" cy="277" r="48" fill="#101923" stroke="#79b8ff" stroke-opacity=".35"/>
+      <circle cx="600" cy="277" r="37" fill="#16283b"/>
+      <path d="m584 276 11 11 21-22" stroke="#a2d0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="326" y="440" text-anchor="middle" fill="#f5f5f7" font-size="38" font-weight="600" letter-spacing="-1">Apple Health Data</text>
+    <text x="874" y="440" text-anchor="middle" fill="#f5f5f7" font-size="38" font-weight="600" letter-spacing="-1">Hermes</text>
+    <text x="600" y="357" text-anchor="middle" fill="#a8bdd4" font-size="19">You choose what to share</text>
+    <g transform="translate(281 496)">
+      <rect width="638" height="70" rx="35" fill="#ffffff" fill-opacity=".035" stroke="#fff" stroke-opacity=".1"/>
+      <g fill="#d1d3db" font-size="25" font-weight="500">
+        <text x="70" y="44">Steps</text><text x="277" y="44">Sleep</text><text x="463" y="44">Heart rate</text>
+      </g>
+      <g stroke="#82b9f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m38 34 6 6 11-13m188 7 6 6 11-13m173 7 6 6 11-13"/>
+      </g>
+      <path d="M212 24v22m203-22v22" stroke="#fff" stroke-opacity=".12"/>
+    </g>
+    <text x="600" y="604" text-anchor="middle" fill="#858894" font-size="16" letter-spacing="2">SELECTED SUMMARIES · SAME-MAC CONNECTION</text>
+  </g>
+</svg>
