@@ -264,13 +264,36 @@
                 <p>Use the local hostname covered by a certificate your iPhone trusts. The hostname must resolve to your NAS from home Wi-Fi. A raw IP only works if the certificate covers the IP too. Do not bypass certificate warnings or switch to HTTP.</p>
 
                 <h2 id="ugreen">UGREEN NAS (UGOS Pro)</h2>
+                <p>Use this walkthrough for recurring iPhone exports on home Wi-Fi. If you only need one file, the <a href="/blog/sync-apple-health-to-nas.html#one-time">SMB method</a> is simpler and doesn’t require a certificate.</p>
+
+                <h3 id="ugreen-share">1. Create the share and enable HTTPS</h3>
                 <ol>
-                    <li>Open <strong>Control Panel &rarr; File Service &rarr; WebDAV</strong> in UGOS Pro. Enable the service and apply the change. In <strong>Advanced Settings</strong>, enable HTTPS (default port <code>5006</code>) and leave HTTP off for this setup.</li>
-                    <li>In the NAS Files app, confirm the dedicated account has read/write access to your health share. Use <strong>Control Panel &rarr; Security &rarr; Certificates</strong> to configure the certificate presented by the HTTPS service.</li>
-                    <li>Append the exact, case-sensitive share name to the HTTPS WebDAV address, followed by a slash. For a share named <code>HealthData</code> on the default port, the folder URL looks like:</li>
+                    <li>In the NAS <strong>Files</strong> app, create a dedicated top-level <strong>Shared Folder</strong>, for example <code>HealthData</code>. Give a dedicated non-admin UGOS account read/write access to just that share. Use a separate read-only account for any computer that only reads it.</li>
+                    <li>Open <strong>Control Panel &rarr; File Service &rarr; WebDAV</strong>. Enable WebDAV and apply the change. In <strong>Advanced</strong>, keep <strong>HTTPS</strong> enabled on port <code>5006</code> and leave <strong>HTTP</strong> off for this setup. Don’t forward either port on your router.</li>
                 </ol>
+
+                <h3 id="ugreen-certificate">2. Give WebDAV a certificate the iPhone trusts</h3>
+                <p>UGREEN’s default self-signed certificate may be rejected by the iPhone. If you already have a trusted certificate for a hostname that resolves to the NAS at home, skip to the import step. Otherwise, one option is a Let’s Encrypt certificate obtained through a DNS challenge on a domain you manage. This does not require opening a router port.</p>
+                <ol>
+                    <li>Choose a hostname under your own domain, such as <code>nas.example.com</code>. In your router or home DNS server, make it resolve to your NAS’s private IP, for example <code>192.168.1.50</code>. Use a local DNS entry if your router filters public DNS replies containing private IPs. Use that hostname in every HTTPS URL, not the raw IP.</li>
+                    <li>On a Mac with Homebrew, run the commands below, replacing the example hostname with yours. Certbot can run on your Mac even though the certificate will be used by the NAS.</li>
+                </ol>
+                <pre><code>brew install certbot
+sudo certbot certonly --manual --preferred-challenges dns -d nas.example.com</code></pre>
+                <ol start="3">
+                    <li>When Certbot pauses, add the <strong>TXT</strong> record it shows at your domain’s authoritative DNS provider. Use the current challenge value. If your DNS dashboard appends the domain automatically, enter only the host portion (for this example, <code>_acme-challenge.nas</code>). Leave Certbot paused until a public lookup returns the exact value:</li>
+                </ol>
+                <pre><code>dig +short TXT _acme-challenge.nas.example.com @1.1.1.1</code></pre>
+                <ol start="4">
+                    <li>After Certbot reports success, open <strong>Control Panel &rarr; Security &rarr; Certificates &rarr; New &rarr; Import Certificate</strong>. For Certbot files, use <code>privkey.pem</code> for <strong>Private Key</strong>, <code>cert.pem</code> for <strong>Certificate</strong>, and <code>chain.pem</code> for <strong>Intermediate Certificate</strong>. Use the directory Certbot printed. Keep the private key private.</li>
+                    <li>Open <strong>Certificates &rarr; Configuration</strong>, assign the new certificate to <strong>WebDAV</strong>, and save. Leave unrelated services such as FTPS and WebServer unchanged. If port <code>5006</code> still presents the old certificate after saving, check the assignment again and restart only the WebDAV service when no transfer is running.</li>
+                </ol>
+                <p><strong>Renewal:</strong> This manual DNS method does not renew automatically. Check the expiry printed by Certbot, renew before it expires, and replace the certificate files on the NAS. <a href="https://eff-certbot.readthedocs.io/en/stable/using.html#manual">Certbot manual DNS and renewal</a> · <a href="https://support.ugnas.com/detail/article/en-US/107">UGREEN certificate import and assignment</a></p>
+
+                <h3 id="ugreen-url">3. Use the folder URL in the iPhone app</h3>
+                <p>Append the exact, case-sensitive share name and a trailing slash to the hostname and HTTPS WebDAV port. A top-level share named <code>HealthData</code> looks like this:</p>
                 <pre><code>https://nas.example.com:5006/HealthData/</code></pre>
-                <p>Replace the example hostname with your own. Use the dedicated UGOS account credentials, then follow <a href="#iphone">the iPhone steps</a>. <a href="https://support.ugnas.com/detail/article/en-US/82">UGREEN WebDAV controls</a> · <a href="https://ai.ugreen.com/blogs/how-to/access-ugreen-nas-files-via-webdav">UGREEN folder URLs and certificates</a></p>
+                <p>Use the dedicated UGOS account and follow <a href="#iphone">the iPhone steps</a>. If the iPhone reports that the hostname cannot be found, connect to home Wi-Fi and check that its VPN allows local network access and local DNS. If permitted, pause your personal VPN for one test. Don’t bypass certificate warnings or switch to HTTP. <a href="https://support.ugnas.com/detail/article/en-US/82">UGREEN WebDAV controls</a> · <a href="https://ai.ugreen.com/blogs/how-to/access-ugreen-nas-files-via-webdav">UGREEN folder URLs and certificates</a></p>
 
                 <h2 id="synology">Synology NAS (DSM)</h2>
                 <ol>
@@ -288,11 +311,13 @@
 
                 <h2 id="iphone">Connect the iPhone and verify your first export</h2>
                 <ol>
-                    <li>Open <strong>Sync</strong> in Health Data Exporter on iPhone. In the destination selector, choose <strong>Nextcloud / WebDAV</strong>.</li>
-                    <li>Enter the full HTTPS folder URL with its trailing slash and the username. The password field is labeled <strong>App password</strong>: for a direct NAS connection, enter the dedicated NAS user’s password. For Nextcloud, enter the generated app password instead.</li>
-                    <li>Tap <strong>Save Nextcloud Settings</strong>, then <strong>Test Connection</strong>. Run a small manual sync and confirm that a new file is visible in the intended folder on the NAS. A passing connection test alone does not verify delivery.</li>
-                    <li>After the test export arrives, choose your file naming mode and enable <strong>Auto Sync</strong> if you want recurring exports. The NAS must be reachable. iOS controls background timing, so check file freshness before relying on an automated report.</li>
+                    <li>In Health Data Exporter on iPhone, open <strong>Sync</strong>. Find <strong>Send To</strong> (under <strong>Destination and settings</strong> in some versions), and choose <strong>Nextcloud / WebDAV</strong>.</li>
+                    <li>Enter your full HTTPS folder URL, username, and password. The URL already on screen may be an example: start typing or paste your own URL, rather than trying to delete the example. If the password field says <strong>App password</strong>, enter the dedicated NAS account’s password for UGREEN or Synology; for Nextcloud, use its generated app password.</li>
+                    <li>Tap <strong>Save Nextcloud Settings</strong>, then <strong>Test Connection</strong>. On older versions, the tappable test action may appear as colored text. A saved-settings indicator does not mean the test passed, and a passing test does not upload health data.</li>
+                    <li>For JSON updates, choose <strong>Daily Automation</strong> under <strong>Sync Options</strong>. If a first-sync range is offered, choose a small one. Return to <strong>Sync Now</strong> and tap the main sync button while on home Wi-Fi. In UGREEN, look under <strong>Files &rarr; Shared Folder &rarr; your health share</strong> and sort by modified time to verify the new file.</li>
+                    <li>Once you’ve verified one upload, choose a file naming mode and turn on <strong>Enable Auto Sync</strong> under <strong>Sync Options</strong>. iOS controls when the app can run in the background. Check the file’s freshness before relying on an automated report.</li>
                 </ol>
+                <p id="incremental-json"><strong>Why is the JSON file small?</strong> Daily Automation sends new data since the app’s last successful sync, even if that sync used another destination. A tiny JSON can contain metadata and few or no new records. Check <strong>Sync Options &rarr; Last Sync Result &rarr; Records Synced</strong>. To seed a complete date range, use the iPhone <strong>Export</strong> flow to save a separate JSON via <strong>Save to Files</strong> to the NAS over SMB. Keep that baseline under a separate filename and treat later sync files as updates.</p>
 
                 <h2>File Naming Modes</h2>
                 <table>
@@ -311,7 +336,7 @@
                         </tr>
                         <tr>
                             <td><strong>Stable</strong></td>
-                            <td>Overwrites same file each sync, e.g. <code>health-export.json</code></td>
+                            <td>Uses a consistent filename; enable overwrite only if you want each upload to replace it</td>
                             <td>Automations that expect a single path; not a historical archive</td>
                         </tr>
                     </tbody>
@@ -319,7 +344,7 @@
 
                 <h2>Troubleshooting</h2>
                 <ul>
-                    <li><strong>Can’t connect:</strong> Check that the iPhone is on the same network, HTTPS WebDAV is enabled, and the URL uses the WebDAV port rather than the NAS admin port.</li>
+                    <li><strong>Hostname not found:</strong> Check whether the hostname resolves to the NAS’s private IP from a device on the same Wi-Fi. A DNS-01 TXT record proves domain control; it does not map the hostname to an IP. Check home DNS and VPN settings.</li>\n                    <li><strong>Can’t connect:</strong> Check that the iPhone is on the same network, HTTPS WebDAV is enabled, and the URL uses the WebDAV port rather than the NAS admin port.</li>
                     <li><strong>Certificate error:</strong> Confirm the certificate is trusted by the iPhone and matches the hostname you entered. Use that hostname instead of the IP address.</li>
                     <li><strong>401 or 403:</strong> Check the username, the correct password type, and permission to write to the share. The account also needs access to WebDAV if the NAS restricts it.</li>
                     <li><strong>Invalid URL or 404:</strong> Confirm the folder already exists, its name matches exactly, and the URL ends in <code>/</code>. Neither an <code>smb://</code> address nor a NAS vendor’s web sharing link is a WebDAV folder URL.</li>
