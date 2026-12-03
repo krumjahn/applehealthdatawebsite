@@ -320,6 +320,7 @@ sudo certbot certonly --manual --preferred-challenges dns -d nas.example.com</co
                 <p id="incremental-json"><strong>Why is the JSON file small?</strong> Daily Automation sends new data since the app’s last successful sync, even if that sync used another destination. A tiny JSON can contain metadata and few or no new records. Check <strong>Sync Options &rarr; Last Sync Result &rarr; Records Synced</strong>. To seed a complete date range, use the iPhone <strong>Export</strong> flow to save a separate JSON via <strong>Save to Files</strong> to the NAS over SMB. Keep that baseline under a separate filename and treat later sync files as updates.</p>
 
                 <h2>File Naming Modes</h2>
+                <p>On iPhone, open <strong>Sync &rarr; Destination and settings &rarr; Sync Options &rarr; Delivery Options &rarr; Filename</strong>. For incremental JSON, use <strong>Timestamped</strong> and keep any manual baseline under its own name, such as <code>health_baseline_7days.json</code>. An export timestamp tells you when the file was created, not what dates the records cover. Read the actual dates in each file rather than assuming the newest file holds the full history.</p>
                 <table>
                     <thead>
                         <tr>
