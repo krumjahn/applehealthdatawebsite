@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nextcloud / WebDAV Sync — Health Data Export Docs</title>
-    <meta name="description" content="Sync your Apple Health exports to Nextcloud or any WebDAV server. Your data goes directly to your own infrastructure — no third-party cloud involved.">
+    <meta name="description" content="Set up HTTPS WebDAV sync from Apple Health Data on iPhone to UGREEN NAS, Synology DSM, or a Nextcloud server.">
     <link rel="canonical" href="https://applehealthdata.com/docs/sync-nextcloud.html">
     <meta name="apple-itunes-app" content="app-id=6749297170">
     <meta name="robots" content="index,follow">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Apple Health Data AI Analyzer">
     <meta property="og:url" content="https://applehealthdata.com/docs/sync-nextcloud.html">
     <meta property="og:title" content="Nextcloud / WebDAV Sync — Health Data Export Docs">
-    <meta property="og:description" content="Sync your Apple Health exports to Nextcloud or any WebDAV server. Your data goes directly to your own infrastructure — no third-party cloud involved.">
+    <meta property="og:description" content="Set up HTTPS WebDAV sync from Apple Health Data on iPhone to UGREEN NAS, Synology DSM, or a Nextcloud server.">
     <meta property="og:image" content="https://applehealthdata.com/images/mac-app-screenshot-1.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -250,40 +250,49 @@
         <div class="max-w-3xl mx-auto px-6 py-16">
             <div class="doc-content">
                 <h1>Sync to Nextcloud / WebDAV</h1>
-                <p>Upload your Apple Health exports to your own Nextcloud server or any WebDAV-compatible storage. Your data never touches a third-party cloud — it goes directly to your infrastructure.</p>
-
-                <h2>Compatible Servers</h2>
+                <p>Send Apple Health export files from the iPhone app to your own NAS or another HTTPS WebDAV server. This is a one-way upload, not a way to write data back into Apple Health.</p>
                 <ul>
-                    <li>Nextcloud</li>
-                    <li>ownCloud</li>
-                    <li>Synology DSM (WebDAV enabled)</li>
-                    <li>Any server running Caddy or nginx with WebDAV</li>
-                    <li>Any standard WebDAV endpoint</li>
+                    <li><a href="#ugreen">UGREEN NAS (UGOS Pro)</a></li>
+                    <li><a href="#synology">Synology NAS (DSM)</a></li>
+                    <li><a href="#nextcloud">Nextcloud and other WebDAV servers</a></li>
+                    <li><a href="#iphone">Connect the iPhone and verify your first export</a></li>
                 </ul>
 
-                <h2>Prerequisites</h2>
-                <ul>
-                    <li>Health Data Export app (iPhone)</li>
-                    <li>A Nextcloud/WebDAV server with a folder already created</li>
-                    <li>Your Nextcloud username and an <strong>app password</strong> (not your login password)</li>
-                </ul>
+                <h2>Before you start</h2>
+                <p>In-app WebDAV sync requires <strong>Pro</strong> on iPhone. For a one-off copy without WebDAV or Pro sync, <a href="/blog/sync-apple-health-to-nas.html#one-time">save an export to the NAS over SMB in Files</a>.</p>
+                <p>Start on your home Wi-Fi. Create a dedicated, private shared folder such as <code>HealthData</code> and a non-admin account with read/write access to only that share. If a computer reads the exports, give it a separate read-only account. Do not forward WebDAV ports on your router.</p>
+                <p>Use the local hostname covered by a certificate your iPhone trusts. The hostname must resolve to your NAS from home Wi-Fi. A raw IP only works if the certificate covers the IP too. Do not bypass certificate warnings or switch to HTTP.</p>
 
-                <h2>Setup</h2>
+                <h2 id="ugreen">UGREEN NAS (UGOS Pro)</h2>
                 <ol>
-                    <li>Open the app &rarr; Settings &rarr; Sync</li>
-                    <li>Tap the provider selector and choose <strong>Nextcloud / WebDAV</strong></li>
-                    <li>Enter your <strong>folder URL</strong> — for Nextcloud this looks like <code>https://cloud.example.com/remote.php/dav/files/username/HealthData/</code></li>
-                    <li>Enter your <strong>username</strong></li>
-                    <li>Generate an <strong>app password</strong> in Nextcloud: Settings &rarr; Security &rarr; App passwords &rarr; Create new app password</li>
-                    <li>Paste the app password — stored securely in the iOS Keychain</li>
-                    <li>Choose <strong>file naming mode</strong>: Timestamped or Stable</li>
-                    <li>Tap <strong>Test Connection</strong>, then enable <strong>Auto-Sync</strong></li>
+                    <li>Open <strong>Control Panel &rarr; File Service &rarr; WebDAV</strong> in UGOS Pro. Enable the service and apply the change. In <strong>Advanced Settings</strong>, enable HTTPS (default port <code>5006</code>) and leave HTTP off for this setup.</li>
+                    <li>In the NAS Files app, confirm the dedicated account has read/write access to your health share. Use <strong>Control Panel &rarr; Security &rarr; Certificates</strong> to configure the certificate presented by the HTTPS service.</li>
+                    <li>Append the exact, case-sensitive share name to the HTTPS WebDAV address, followed by a slash. For a share named <code>HealthData</code> on the default port, the folder URL looks like:</li>
                 </ol>
+                <pre><code>https://nas.example.com:5006/HealthData/</code></pre>
+                <p>Replace the example hostname with your own. Use the dedicated UGOS account credentials, then follow <a href="#iphone">the iPhone steps</a>. <a href="https://support.ugnas.com/detail/article/en-US/82">UGREEN WebDAV controls</a> · <a href="https://ai.ugreen.com/blogs/how-to/access-ugreen-nas-files-via-webdav">UGREEN folder URLs and certificates</a></p>
 
-                <h2>Finding Your WebDAV URL</h2>
-                <p>For Nextcloud, the WebDAV base URL follows this pattern. Replace the placeholders with your own host, username, and target folder name:</p>
+                <h2 id="synology">Synology NAS (DSM)</h2>
+                <ol>
+                    <li>In DSM, install <strong>WebDAV Server</strong> from <strong>Package Center</strong>, then open it. Under <strong>Settings &rarr; HTTP/HTTPS</strong>, enable HTTPS (default port <code>5006</code>) and apply. Leave anonymous access and HTTP off for this setup.</li>
+                    <li>In <strong>Control Panel &rarr; Shared Folder</strong>, check the health share’s permissions for your dedicated DSM user. Use <strong>Control Panel &rarr; Security &rarr; Certificate</strong> to assign the matching trusted certificate to the WebDAV service where it is listed.</li>
+                    <li>Use the HTTPS WebDAV port, not the DSM sign-in port. Confirm the share name by browsing the WebDAV server with the dedicated account, then use that share’s full folder URL with a trailing slash. For example, for a root-level <code>HealthData</code> share:</li>
+                </ol>
+                <pre><code>https://nas.example.com:5006/HealthData/</code></pre>
+                <p>Replace the example hostname with your own. Use the dedicated DSM account credentials, then follow <a href="#iphone">the iPhone steps</a>. <a href="https://kb.synology.com/en-global/DSM/help/WebDAVServer/webdav_server">Synology WebDAV Server settings</a> · <a href="https://kb.synology.com/en-global/DSM/tutorial/How_to_access_files_on_Synology_NAS_with_WebDAV">Synology connection guide</a> · <a href="https://kb.synology.com/en-us/DSM/help/DSM/AdminCenter/connection_certificate">DSM certificate settings</a></p>
+
+                <h2 id="nextcloud">Nextcloud and other WebDAV servers</h2>
+                <p>In Nextcloud, create the destination folder and generate an app password under <strong>Settings &rarr; Security &rarr; App passwords</strong>. Use the Nextcloud account name and that app password. Replace the placeholders in this example:</p>
                 <pre><code>https://&lt;your-nextcloud-host&gt;/remote.php/dav/files/&lt;username&gt;/&lt;folder&gt;/</code></pre>
-                <p>Note: The trailing slash is required.</p>
+                <p>For another WebDAV server, such as ownCloud, use the full HTTPS folder URL and credentials supplied by that server. Do not add the Nextcloud-specific path to a UGREEN or Synology URL.</p>
+
+                <h2 id="iphone">Connect the iPhone and verify your first export</h2>
+                <ol>
+                    <li>Open <strong>Sync</strong> in Health Data Exporter on iPhone. In the destination selector, choose <strong>Nextcloud / WebDAV</strong>.</li>
+                    <li>Enter the full HTTPS folder URL with its trailing slash and the username. The password field is labeled <strong>App password</strong>: for a direct NAS connection, enter the dedicated NAS user’s password. For Nextcloud, enter the generated app password instead.</li>
+                    <li>Tap <strong>Save Nextcloud Settings</strong>, then <strong>Test Connection</strong>. Run a small manual sync and confirm that a new file is visible in the intended folder on the NAS. A passing connection test alone does not verify delivery.</li>
+                    <li>After the test export arrives, choose your file naming mode and enable <strong>Auto Sync</strong> if you want recurring exports. The NAS must be reachable. iOS controls background timing, so check file freshness before relying on an automated report.</li>
+                </ol>
 
                 <h2>File Naming Modes</h2>
                 <table>
@@ -298,25 +307,25 @@
                         <tr>
                             <td><strong>Timestamped</strong></td>
                             <td>New file each sync, e.g. <code>health-export-2026-04-13.json</code></td>
-                            <td>Building a historical archive</td>
+                            <td>Keeping separate exports for later processing</td>
                         </tr>
                         <tr>
                             <td><strong>Stable</strong></td>
                             <td>Overwrites same file each sync, e.g. <code>health-export.json</code></td>
-                            <td>n8n automations, always-fresh single file</td>
+                            <td>Automations that expect a single path; not a historical archive</td>
                         </tr>
                     </tbody>
                 </table>
 
                 <h2>Troubleshooting</h2>
                 <ul>
-                    <li><strong>"Upload failed: 401"</strong> — Check username and app password. Do not use your login password.</li>
-                    <li><strong>"Invalid URL"</strong> — Make sure the URL ends with a <code>/</code> and points to a folder, not a file.</li>
-                    <li><strong>"Upload failed: 404"</strong> — The folder doesn't exist on the server yet. Create it in Nextcloud first.</li>
-                    <li><strong>HTTPS required</strong> — iOS requires HTTPS for WebDAV. Self-signed certs may be rejected; use Let's Encrypt.</li>
+                    <li><strong>Can’t connect:</strong> Check that the iPhone is on the same network, HTTPS WebDAV is enabled, and the URL uses the WebDAV port rather than the NAS admin port.</li>
+                    <li><strong>Certificate error:</strong> Confirm the certificate is trusted by the iPhone and matches the hostname you entered. Use that hostname instead of the IP address.</li>
+                    <li><strong>401 or 403:</strong> Check the username, the correct password type, and permission to write to the share. The account also needs access to WebDAV if the NAS restricts it.</li>
+                    <li><strong>Invalid URL or 404:</strong> Confirm the folder already exists, its name matches exactly, and the URL ends in <code>/</code>. Neither an <code>smb://</code> address nor a NAS vendor’s web sharing link is a WebDAV folder URL.</li>
                 </ul>
 
-                <p>See also: <a href="/apple-health-to-nextcloud/">Nextcloud setup guide</a> and <a href="/docs/sync-dropbox.html">Dropbox sync</a>.</p>
+                <p>See also: <a href="/blog/sync-apple-health-to-nas.html">NAS sync guide</a>, <a href="/apple-health-to-nextcloud/">Nextcloud setup guide</a>, and <a href="/docs/sync-dropbox.html">Dropbox sync</a>.</p>
             </div>
         </div>
     </main>
