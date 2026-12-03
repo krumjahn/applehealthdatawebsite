@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Sync Apple Health Data to a NAS</title>
+  <meta name="description" content="Save Apple Health exports from your iPhone to a home NAS using SMB, or set up recurring exports with HTTPS WebDAV. No Mac required.">
+  <link rel="canonical" href="https://applehealthdata.com/blog/sync-apple-health-to-nas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Sync Apple Health Data to a NAS">
+  <meta property="og:description" content="Start with one iPhone export over SMB, then set up recurring uploads with HTTPS WebDAV if you need them.">
+  <meta property="og:url" content="https://applehealthdata.com/blog/sync-apple-health-to-nas.html">
+  <link rel="icon" type="image/png" href="/images/brand/health-h-icon.png">
+  <link rel="stylesheet" href="/blog/editorial.css?v=identity-preview-v1">
+  <style>
+    body { margin: 0; }
+    .guide { box-sizing: border-box; margin: auto; padding: 112px 24px 56px; }
+    .guide .journal-deck { margin: 0 0 24px; }
+    .guide li { margin-block: 8px; }
+    .guide code { overflow-wrap: anywhere; }
+    .guide .choice { border: 1px solid #343438; border-radius: 14px; padding: 14px 20px; }
+    .guide .choice p { margin: 6px 0; }
+    .guide .eyebrow { margin: 0 0 12px; color: #a1a1a6; }
+    @media(max-width: 480px) { .journal-nav>a { font-size: 16px; } .guide { padding-top: 100px; } }
+  </style>
+</head>
+<body>
+<nav class="journal-nav" aria-label="Main navigation">
+  <a href="/" class="journal-brand"><img class="brand-icon" src="/images/brand/health-h-icon.png" alt="" width="28" height="28">Apple Health Data AI Analyzer</a>
+  <div><a href="/docs/">Guides</a><a href="/go/website.html?c=blog_nas_sync_nav">Get the app</a></div>
+</nav>
+<main class="guide">
+  <article>
+    <header>
+      <p class="eyebrow"><a href="/blog/">Health Data Journal</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+      <h1>How to sync Apple Health data to a NAS</h1>
+      <p class="journal-deck">Save an Apple Health export from your iPhone straight to your home NAS. Start with one file over SMB. Set up WebDAV only if you want recurring exports.</p>
+    </header>
+    <div class="choice" aria-label="Choose a setup">
+      <p><a href="#one-time"><strong>One export:</strong> Use the blue Files app on your iPhone and an SMB share.</a></p>
+      <p><a href="#automatic"><strong>Recurring exports:</strong> Use the app’s Nextcloud / WebDAV destination.</a></p>
+    </div>
+
+    <h2 id="before-you-start">Before you start</h2>
+    <p>Connect your iPhone and NAS to the same home network. Create a dedicated private share, such as <code>HealthData</code>, rather than using your entire personal folder. Give the export account write access to that share only. If another device will analyze the files, give it a separate read-only account. Keep the share off the public internet.</p>
+
+    <h2 id="one-time">1. Save one export over SMB</h2>
+    <ol>
+      <li><strong>Connect in Files.</strong> On your iPhone, swipe down on the Home Screen and search for <strong>Files</strong>, the blue folder app. Open <strong>Browse → … → Connect to Server</strong>. Enter your NAS address, for example <code>smb://192.168.1.50</code>. Choose <strong>Registered User</strong> and sign in with the account that can write to your health share.</li>
+      <li><strong>Export from Health Data AI Analyzer.</strong> In the iPhone app, choose <strong>Export a file</strong> and pick <strong>JSON</strong> for scripts or <strong>CSV</strong> for spreadsheets. Pick a small date range and only the metrics you need. A week of steps and sleep is a useful first test.</li>
+      <li><strong>Save and check.</strong> In the share sheet, tap <strong>Save to Files</strong>, select the NAS under <strong>Shared</strong> in Browse, and open your dedicated share. Check the filename and modification time on the NAS before setting up automation.</li>
+    </ol>
+    <p>No Mac or WebDAV server is required for this one-time copy. <a href="https://support.apple.com/guide/iphone/iphe9aff429a/ios">Apple’s Files guide</a> · <a href="/docs/export-health-data.html">Export format guide</a></p>
+
+    <h2 id="automatic">2. Set up recurring exports over HTTPS WebDAV</h2>
+    <ol>
+      <li>Enable <strong>HTTPS WebDAV</strong> on your NAS or use a self-hosted Nextcloud server. Create the destination folder first. Copy its HTTPS folder URL from your server documentation and keep the trailing slash. An <code>smb://</code> address won’t work here. Use a certificate the iPhone trusts, and don’t open router ports to the internet.</li>
+      <li>On iPhone, open the app’s <strong>Sync</strong> settings and choose <strong>Nextcloud / WebDAV</strong>. Enter the HTTPS folder URL and the limited account’s credentials. For Nextcloud, use an app password. Depending on your plan, sync may require Pro.</li>
+      <li>Choose <strong>Timestamped</strong> to keep separate snapshots or <strong>Stable</strong> to replace the same file at each successful sync. Tap <strong>Test Connection</strong>, run one manual sync, and verify an export actually arrives. Only then turn on <strong>Auto-Sync</strong>.</li>
+    </ol>
+    <p>iOS decides when background work runs, so don’t rely on a fixed upload time. Check file freshness before a report. This sends export files from the iPhone to the NAS; it doesn’t write data back into Apple Health. <a href="/docs/sync-nextcloud.html">Nextcloud / WebDAV setup</a></p>
+
+    <h2 id="troubleshooting">If the NAS appears but the folder is missing</h2>
+    <ul>
+      <li><strong>NAS name won’t resolve:</strong> Try its local IP address. On your trusted home network, check whether your VPN blocks local network access. Also check that the phone isn’t on an isolated guest Wi-Fi network.</li>
+      <li><strong>Connected but no share appears:</strong> Check that you’re signed in as a registered user and that the NAS account has permission for the correct share. A reachable server doesn’t mean the folder is mounted.</li>
+      <li><strong>WebDAV test fails:</strong> Check that you used the HTTPS WebDAV port rather than the NAS admin port, and verify the certificate, folder URL, and write permissions. Try a manual SMB copy while you troubleshoot.</li>
+    </ul>
+
+    <h2 id="local-analysis">Optional: analyze it on an always-on computer</h2>
+    <p>Mount the dedicated share read-only on a Mac, Linux mini PC, or other trusted computer. Test access with a dummy file first. For Hermes or another AI assistant, use local processing and avoid cloud fallback if the data must stay on your network. Don’t attach your raw export to Telegram. A summary posted in a group is visible to people who can access that topic.</p>
+    <p>The Mac app’s <a href="/docs/hermes.html">native Hermes integration</a> is a separate option that requires Hermes on the same Mac. The NAS workflow uses files and works without keeping a Mac on.</p>
+  </article>
+</main>
+<footer class="journal-footer"><a href="/blog/">Health Data Journal</a> · <a href="/privacy/">Privacy</a></footer>
+</body>
+</html>
