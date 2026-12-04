@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Export Heart Rate Data from Apple Health to CSV or Excel (2026 Guide)</title>
+  <meta name="description" content="Step-by-step guide to export Apple Watch and Apple Health heart rate data (BPM, resting heart rate, walking average, and workout zones) to clean CSV or Excel without fighting raw XML." />
+  <link rel="canonical" href="https://applehealthdata.com/export-apple-health-heart-rate-data/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Export Heart Rate Data from Apple Health to CSV or Excel (2026 Guide)" />
+  <meta property="og:description" content="Step-by-step guide to export Apple Watch and Apple Health heart rate data (BPM, resting heart rate, walking average, and workout zones) to clean CSV or Excel without fighting raw XML." />
+  <meta property="og:url" content="https://applehealthdata.com/export-apple-health-heart-rate-data/" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMQRLT4VS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8SMQRLT4VS');</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Export Heart Rate Data from Apple Health", "description": "Step-by-step guide to export Apple Watch and Apple Health heart rate data (BPM, resting heart rate, walking average, and workout zones) to clean CSV or Excel without fighting raw XML.", "url": "https://applehealthdata.com/export-apple-health-heart-rate-data/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I export only heart rate data from Apple Health without everything else?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's built-in Health app always exports your entire history in one giant XML archive. To export only heart rate for a specific date range, either use Health Data AI Analyzer on iPhone/Mac or filter the XML locally with our free browser converter."}}, {"@type": "Question", "name": "How do I open Apple Health heart rate data in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the heart rate records to CSV first, then double-click or import the CSV into Microsoft Excel or Google Sheets\u2014each row includes timestamp, BPM value, unit, and source device."}}, {"@type": "Question", "name": "Is my heart rate data uploaded to a server when converting?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both our browser XML-to-CSV tool and the iPhone/Mac app process your health data locally on your own device."}}]}]</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Plus Jakarta Sans,system-ui,-apple-system,sans-serif;background:#020617;color:#f8fafc}.mesh{position:fixed;inset:0;z-index:-1;background:radial-gradient(at 0% 0%,rgba(225,29,72,.16),transparent 50%),radial-gradient(at 100% 0%,rgba(56,189,248,.16),transparent 50%),radial-gradient(at 100% 100%,rgba(168,85,247,.16),transparent 50%);filter:blur(60px)}.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:1rem}code{background:rgba(255,255,255,.08);padding:.15rem .4rem;border-radius:.35rem;font-size:.9em}</style>
+  <link rel="stylesheet" href="/styles/apple-site.css" data-health-site-theme="apple-dark">
+</head>
+<body>
+  <div class="mesh"></div>
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <a href="/" class="text-slate-300 hover:text-white text-sm">&larr; Back to home</a>
+
+    <section class="card p-6 md:p-8 mt-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-rose-400">Heart Rate Export Guide</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mt-2">How to Export Heart Rate Data from Apple Health</h1>
+      <p class="text-slate-300 mt-3 text-base leading-relaxed">Apple Watch records thousands of heart rate samples every week—resting heart rate, workout BPM, recovery drops, and irregular alerts—but Apple's built-in export buries them inside a massive XML file. Here is how to get clean heart rate CSV rows in minutes.</p>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm">
+        <a href="/go/website.html?c=export_ah_heart_rate_hero" class="px-4 py-2.5 rounded-lg bg-white text-black font-semibold hover:bg-slate-200">Download for iPhone &amp; Mac</a>
+        <a href="/convert-tool/" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Free XML &rarr; CSV Converter</a>
+      </div>
+    </section>
+
+    <div class="my-8 rounded-2xl overflow-hidden border border-white/10 shadow-xl shadow-black/40">
+      <video autoplay muted loop playsinline class="w-full block">
+        <source src="../images/ExportToCSV.mp4" type="video/mp4">
+      </video>
+      <p class="text-center text-sm text-slate-400 py-3 bg-slate-900/60">One tap to export clean, analysis-ready CSV &amp; JSON from Apple Health on iPhone and Mac.</p>
+    </div>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Which heart rate metrics are inside Apple Health?</h2>
+      <ul class="list-disc pl-6 mt-3 space-y-2 text-slate-200">
+        <li><code>HKQuantityTypeIdentifierHeartRate</code> — timestamped beats-per-minute (BPM) readings throughout the day and during workouts.</li>
+        <li><code>HKQuantityTypeIdentifierRestingHeartRate</code> — daily resting heart rate baseline.</li>
+        <li><code>HKQuantityTypeIdentifierWalkingHeartRateAverage</code> — average BPM while walking.</li>
+        <li><code>HKQuantityTypeIdentifierHeartRateRecoveryOneMinute</code> — post-workout 1-minute HR drop.</li>
+        <li><code>HKQuantityTypeIdentifierHeartRateVariabilitySDNN</code> — HRV (see our dedicated <a href="/export-apple-health-hrv-data/" class="underline text-sky-300">HRV export guide</a>).</li>
+      </ul>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">2 ways to export Apple Health heart rate data</h2>
+      <ol class="list-decimal pl-6 mt-3 space-y-2.5 text-slate-200">
+        <li><strong>Fastest (filtered CSV/JSON on iPhone or Mac):</strong> Open Health Data AI Analyzer, pick your date range (last 30 days, 1 year, or custom), select Heart Rate &amp; Resting Heart Rate, and export a clean CSV ready for Excel, your doctor, or AI analysis.</li>
+        <li><strong>Free manual method (Apple XML &rarr; CSV):</strong> In the iPhone Health app, tap your profile icon &rarr; <em>Export All Health Data</em>. Unzip <code>export.zip</code> on your computer, then drop <code>export.xml</code> into our <a href="/convert-tool/" class="underline text-sky-300">free browser XML-to-CSV tool</a> to isolate heart rate records locally with zero uploads.</li>
+      </ol>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Useful AI prompts for your heart rate CSV</h2>
+      <ul class="list-disc pl-6 mt-3 space-y-2 text-slate-200">
+        <li><code>Plot my 30-day resting heart rate baseline and flag any days more than 5 BPM above normal.</code></li>
+        <li><code>Summarize my time in Heart Rate Zones 1-5 across workouts this month.</code></li>
+        <li><code>Create a clean 1-page summary of my resting HR, peak workout HR, and 1-minute recovery for my doctor visit.</code></li>
+      </ul>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Frequently asked questions</h2>
+      <div class="mt-4 space-y-4">
+        <div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Can I export only heart rate data from Apple Health without everything else?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">Apple's built-in Health app always exports your entire history in one giant XML archive. To export only heart rate for a specific date range, either use Health Data AI Analyzer on iPhone/Mac or filter the XML locally with our free browser converter.</p></div>
+<div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">How do I open Apple Health heart rate data in Excel?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">Convert the heart rate records to CSV first, then double-click or import the CSV into Microsoft Excel or Google Sheets—each row includes timestamp, BPM value, unit, and source device.</p></div>
+<div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Is my heart rate data uploaded to a server when converting?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">No. Both our browser XML-to-CSV tool and the iPhone/Mac app process your health data locally on your own device.</p></div>
+      </div>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Next steps</h2>
+      <div class="mt-3 flex flex-wrap gap-3 text-sm">
+        <a href="/export-apple-health-hrv-data/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">HRV export guide</a>
+<a href="/export-apple-health-sleep-data/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Sleep export guide</a>
+<a href="/export-apple-health-to-excel/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Export to Excel</a>
+<a href="/heart-rate-zone-calculator/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">HR Zone Calculator</a>
+<a href="/convert-tool/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">XML &rarr; CSV tool</a>
+        <a href="/go/website.html?c=export_ah_heart_rate_bottom" class="px-3 py-2 rounded-lg bg-white text-black font-semibold">Get App</a>
+      </div>
+    </section>
+  </main>
+  <div class="hd-site-credit"><a href="https://www.vividsites.app/" target="_blank" rel="noopener">Made by VividSites <span aria-hidden="true">&#8599;</span></a></div>
+</body>
+</html>
