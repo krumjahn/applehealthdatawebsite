@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Export Apple Health Data to Excel (Without Crashing on export.xml)</title>
+  <meta name="description" content="Turn Apple Health's giant export.xml into clean, Excel-ready spreadsheets in under two minutes—privately in your browser or with one tap on iPhone and Mac." />
+  <link rel="canonical" href="https://applehealthdata.com/export-apple-health-to-excel/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Export Apple Health Data to Excel (Without Crashing on export.xml)" />
+  <meta property="og:description" content="Turn Apple Health's giant export.xml into clean, Excel-ready spreadsheets in under two minutes—privately in your browser or with one tap on iPhone and Mac." />
+  <meta property="og:url" content="https://applehealthdata.com/export-apple-health-to-excel/" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMQRLT4VS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8SMQRLT4VS');</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Export Apple Health Data to Excel", "description": "Turn Apple Health's giant export.xml into clean, Excel-ready spreadsheets in under two minutes\u2014privately in your browser or with one tap on iPhone and Mac.", "url": "https://applehealthdata.com/export-apple-health-to-excel/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Excel say my Apple Health file has too many rows?", "acceptedAnswer": {"@type": "Answer", "text": "Excel worksheets hold a maximum of 1,048,576 rows, while multi-year Apple Watch XML files often contain 3\u201310 million individual samples. Filter by metric (e.g., daily steps, sleep, or resting heart rate) or by date range before opening in Excel."}}, {"@type": "Question", "name": "Does this work with Google Sheets and Apple Numbers too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The converted CSV files open cleanly in Microsoft Excel, Google Sheets, and Apple Numbers, or you can sync directly with our Google Sheets guide."}}, {"@type": "Question", "name": "Are timestamps preserved in my local timezone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Exported CSV columns keep ISO timestamps with timezone offsets so daily groupings match your actual calendar days."}}]}]</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Plus Jakarta Sans,system-ui,-apple-system,sans-serif;background:#020617;color:#f8fafc}.mesh{position:fixed;inset:0;z-index:-1;background:radial-gradient(at 0% 0%,rgba(225,29,72,.16),transparent 50%),radial-gradient(at 100% 0%,rgba(56,189,248,.16),transparent 50%),radial-gradient(at 100% 100%,rgba(168,85,247,.16),transparent 50%);filter:blur(60px)}.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:1rem}code{background:rgba(255,255,255,.08);padding:.15rem .4rem;border-radius:.35rem;font-size:.9em}</style>
+  <link rel="stylesheet" href="/styles/apple-site.css" data-health-site-theme="apple-dark">
+</head>
+<body>
+  <div class="mesh"></div>
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <a href="/" class="text-slate-300 hover:text-white text-sm">&larr; Back to home</a>
+
+    <section class="card p-6 md:p-8 mt-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-rose-400">Excel & Spreadsheet Guide</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mt-2">How to Export Apple Health Data to Excel</h1>
+      <p class="text-slate-300 mt-3 text-base leading-relaxed">If you try to open Apple Health's raw export.xml directly in Microsoft Excel, Excel usually freezes or hits its 1,048,576-row limit. Converting to filtered CSV tables first gives you clean columns for dates, metrics, values, and units.</p>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm">
+        <a href="/go/website.html?c=export_ah_excel_hero" class="px-4 py-2.5 rounded-lg bg-white text-black font-semibold hover:bg-slate-200">Download for iPhone &amp; Mac</a>
+        <a href="/convert-tool/" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Free XML &rarr; CSV Converter</a>
+      </div>
+    </section>
+
+    <div class="my-8 rounded-2xl overflow-hidden border border-white/10 shadow-xl shadow-black/40">
+      <video autoplay muted loop playsinline class="w-full block">
+        <source src="../images/ExportToCSV.mp4" type="video/mp4">
+      </video>
+      <p class="text-center text-sm text-slate-400 py-3 bg-slate-900/60">One tap to export clean, analysis-ready CSV &amp; JSON from Apple Health on iPhone and Mac.</p>
+    </div>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Why Apple's export.xml breaks in Excel</h2>
+      <p class="text-slate-300 mt-3 leading-relaxed">A few years of Apple Watch data routinely produces a 300 MB to 2 GB <code>export.xml</code> file containing millions of raw step and heart-rate samples. Excel struggles with large XML schemas and caps worksheets at 1,048,576 rows. Splitting by metric type and date range solves this cleanly.</p>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">3-step workflow to get Apple Health into Excel</h2>
+      <ol class="list-decimal pl-6 mt-3 space-y-2.5 text-slate-200">
+        <li><strong>Export from iPhone Health:</strong> Open Apple Health &rarr; tap your profile picture (top right) &rarr; scroll down &rarr; tap <em>Export All Health Data</em> and transfer <code>export.zip</code> to your computer.</li>
+        <li><strong>Convert XML to clean CSV locally:</strong> Drop <code>export.xml</code> into our <a href="/convert-tool/" class="underline text-sky-300">free offline XML-to-CSV converter</a> (runs 100% in your browser, nothing uploaded) and select only the metrics and date range you need.</li>
+        <li><strong>Open in Excel (UTF-8 clean):</strong> In Excel go to <em>Data &rarr; From Text/CSV</em>, pick your exported CSV file, and load it directly into a structured table or PivotTable.</li>
+      </ol>
+      <p class="text-slate-300 mt-4 text-sm">Want to skip manual ZIP exports every month? <a href="/go/website.html?c=export_ah_excel_inline" class="underline text-white font-semibold">Health Data AI Analyzer</a> exports daily aggregated or raw CSV/JSON tables directly from iPhone or Mac in one tap.</p>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Frequently asked questions</h2>
+      <div class="mt-4 space-y-4">
+        <div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Why does Excel say my Apple Health file has too many rows?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">Excel worksheets hold a maximum of 1,048,576 rows, while multi-year Apple Watch XML files often contain 3–10 million individual samples. Filter by metric (e.g., daily steps, sleep, or resting heart rate) or by date range before opening in Excel.</p></div>
+<div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Does this work with Google Sheets and Apple Numbers too?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">Yes. The converted CSV files open cleanly in Microsoft Excel, Google Sheets, and Apple Numbers, or you can sync directly with our Google Sheets guide.</p></div>
+<div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Are timestamps preserved in my local timezone?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">Yes. Exported CSV columns keep ISO timestamps with timezone offsets so daily groupings match your actual calendar days.</p></div>
+      </div>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Next steps</h2>
+      <div class="mt-3 flex flex-wrap gap-3 text-sm">
+        <a href="/convert-tool/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Free XML &rarr; CSV tool</a>
+<a href="/export-apple-health-data/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Full export guide</a>
+<a href="/export-apple-health-to-pdf/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Export to PDF</a>
+<a href="/apple-health-to-google-sheets/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Sync to Google Sheets</a>
+        <a href="/go/website.html?c=export_ah_excel_bottom" class="px-3 py-2 rounded-lg bg-white text-black font-semibold">Get App</a>
+      </div>
+    </section>
+  </main>
+  <div class="hd-site-credit"><a href="https://www.vividsites.app/" target="_blank" rel="noopener">Made by VividSites <span aria-hidden="true">&#8599;</span></a></div>
+</body>
+</html>

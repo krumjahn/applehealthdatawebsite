@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apple Health on Mac: How to View & Analyze Your iPhone Health Data on macOS</title>
+  <meta name="description" content="Apple still does not include a built-in Health app on macOS. See how to view, sync, and analyze your Apple Health data on Mac privately over local Wi-Fi with Daily Scores, CSV/JSON export, and Claude MCP." />
+  <link rel="canonical" href="https://applehealthdata.com/apple-health-on-mac/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Apple Health on Mac: How to View & Analyze Your iPhone Health Data on macOS" />
+  <meta property="og:description" content="Apple still does not include a built-in Health app on macOS. See how to view, sync, and analyze your Apple Health data on Mac privately over local Wi-Fi with Daily Scores, CSV/JSON export, and Claude MCP." />
+  <meta property="og:url" content="https://applehealthdata.com/apple-health-on-mac/" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SMQRLT4VS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8SMQRLT4VS');</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "How to View Apple Health Data on Mac", "description": "Apple still does not include a built-in Health app on macOS. See how to view, sync, and analyze your Apple Health data on Mac privately over local Wi-Fi with Daily Scores, CSV/JSON export, and Claude MCP.", "url": "https://applehealthdata.com/apple-health-on-mac/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does macOS have a built-in Apple Health app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Apple brought the Health app to iPadOS, but macOS still has no native Apple Health app or HealthKit database. You need either a manual export from iPhone or a local Mac companion app that syncs from iPhone."}}, {"@type": "Question", "name": "Does syncing Apple Health to Mac require iCloud or a third-party cloud?", "acceptedAnswer": {"@type": "Answer", "text": "No. Health Data AI Analyzer transfers your data directly from iPhone to Mac over your local Wi-Fi network, keeping all health records on your own devices."}}, {"@type": "Question", "name": "Can I analyze Apple Health data with Claude or ChatGPT on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On Mac you can export clean CSV/JSON summaries for ChatGPT or connect Claude directly to your local data using the built-in Apple Health MCP server."}}]}]</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Plus Jakarta Sans,system-ui,-apple-system,sans-serif;background:#020617;color:#f8fafc}.mesh{position:fixed;inset:0;z-index:-1;background:radial-gradient(at 0% 0%,rgba(225,29,72,.16),transparent 50%),radial-gradient(at 100% 0%,rgba(56,189,248,.16),transparent 50%),radial-gradient(at 100% 100%,rgba(168,85,247,.16),transparent 50%);filter:blur(60px)}.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:1rem}code{background:rgba(255,255,255,.08);padding:.15rem .4rem;border-radius:.35rem;font-size:.9em}</style>
+  <link rel="stylesheet" href="/styles/apple-site.css" data-health-site-theme="apple-dark">
+</head>
+<body>
+  <div class="mesh"></div>
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <a href="/" class="text-slate-300 hover:text-white text-sm">&larr; Back to home</a>
+
+    <section class="card p-6 md:p-8 mt-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-rose-400">Mac Companion App</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mt-2">How to View Apple Health Data on Mac</h1>
+      <p class="text-slate-300 mt-3 text-base leading-relaxed">Apple ships the Health app on iPhone and iPad, but there is still no native Apple Health app for macOS. Health Data AI Analyzer bridges the gap—syncing your iPhone health metrics directly to a native Mac dashboard over local Wi-Fi with zero cloud uploads.</p>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm">
+        <a href="/go/website.html?c=apple_health_on_mac_hero" class="px-4 py-2.5 rounded-lg bg-white text-black font-semibold hover:bg-slate-200">Download for iPhone &amp; Mac</a>
+        <a href="/convert-tool/" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">Free XML &rarr; CSV Converter</a>
+      </div>
+    </section>
+
+    <div class="my-8 rounded-2xl overflow-hidden border border-white/10 shadow-xl shadow-black/40">
+      <video autoplay muted loop playsinline class="w-full block">
+        <source src="../images/ExportToCSV.mp4" type="video/mp4">
+      </video>
+      <p class="text-center text-sm text-slate-400 py-3 bg-slate-900/60">One tap to export clean, analysis-ready CSV &amp; JSON from Apple Health on iPhone and Mac.</p>
+    </div>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Why Apple Health isn't on Mac (and your 3 options)</h2>
+      <p class="text-slate-300 mt-3 leading-relaxed">Apple Health stores encrypted records inside HealthKit on iPhone and iPad, and macOS still has no HealthKit store. To read your metrics on a MacBook or iMac, you have three practical options:</p>
+      <ol class="list-decimal pl-6 mt-3 space-y-2.5 text-slate-200">
+        <li><strong>Native Mac app over local Wi-Fi (fastest &amp; private):</strong> Install Health Data AI Analyzer on iPhone and Mac. Tap once to sync sleep, HRV, resting heart rate, workouts, and steps straight across your home network—no cloud account, no AirDrop ZIPs.</li>
+        <li><strong>Manual XML export + browser converter:</strong> Export <code>export.zip</code> from the iPhone Health app, AirDrop it to your Mac, and drop <code>export.xml</code> into our <a href="/convert-tool/" class="underline text-sky-300">free offline XML-to-CSV converter</a>.</li>
+        <li><strong>Connect Mac AI tools directly:</strong> Run the built-in local REST API (<code>127.0.0.1:8765</code>) or <a href="/apple-health-mcp/" class="underline text-sky-300">Apple Health MCP server</a> on your Mac so Claude Desktop or Claude Code can query your trends live.</li>
+      </ol>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">What you get in the Mac app</h2>
+      <ul class="list-disc pl-6 mt-3 space-y-2 text-slate-200">
+        <li><strong>Daily Scores on a full desktop screen:</strong> Track Strain, Sleep, and Recovery trends across months and years without squinting at a phone chart.</li>
+        <li><strong>100% local Wi-Fi sync:</strong> Data moves straight from iPhone to Mac over your LAN—never touches third-party servers.</li>
+        <li><strong>One-click CSV &amp; JSON exports:</strong> Pull filtered date ranges for Excel, Python, R, or AI analysis instead of fighting a 500 MB XML file.</li>
+        <li><strong>Local API + Claude MCP built in:</strong> Ask Claude natural-language questions about your sleep debt, heart rate recovery, and workout volume right from macOS.</li>
+      </ul>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Frequently asked questions</h2>
+      <div class="mt-4 space-y-4">
+        <div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Does macOS have a built-in Apple Health app?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">No. Apple brought the Health app to iPadOS, but macOS still has no native Apple Health app or HealthKit database. You need either a manual export from iPhone or a local Mac companion app that syncs from iPhone.</p></div>
+<div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Does syncing Apple Health to Mac require iCloud or a third-party cloud?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">No. Health Data AI Analyzer transfers your data directly from iPhone to Mac over your local Wi-Fi network, keeping all health records on your own devices.</p></div>
+<div class="border-t border-white/10 pt-4 first:border-t-0 first:pt-0"><h3 class="text-base font-semibold text-white">Can I analyze Apple Health data with Claude or ChatGPT on my Mac?</h3><p class="text-slate-300 mt-1.5 text-sm leading-relaxed">Yes. On Mac you can export clean CSV/JSON summaries for ChatGPT or connect Claude directly to your local data using the built-in Apple Health MCP server.</p></div>
+      </div>
+    </section>
+
+    <section class="card p-6 mt-5">
+      <h2 class="text-xl font-bold">Next steps</h2>
+      <div class="mt-3 flex flex-wrap gap-3 text-sm">
+        <a href="/sync-apple-health-to-mac/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Wi-Fi sync guide</a>
+<a href="/docs/mac-app.html" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Mac app docs</a>
+<a href="/apple-health-mcp/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Apple Health MCP</a>
+<a href="/export-apple-health-data/" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Full export guide</a>
+        <a href="/go/website.html?c=apple_health_on_mac_bottom" class="px-3 py-2 rounded-lg bg-white text-black font-semibold">Get App</a>
+      </div>
+    </section>
+  </main>
+  <div class="hd-site-credit"><a href="https://www.vividsites.app/" target="_blank" rel="noopener">Made by VividSites <span aria-hidden="true">&#8599;</span></a></div>
+</body>
+</html>
