@@ -75,15 +75,15 @@
         <header class="mt-8 mb-10">
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-rose-400">Legal</p>
             <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold text-white">Privacy Policy: We Do Not Sell Your Health Data</h1>
-            <p class="mt-4 text-slate-300 text-lg max-w-3xl">This Privacy Policy applies to Health Data Exporter for iPhone and Health Data AI Analyzer for Mac, published through AppleHealthData.com.</p>
-            <p class="mt-3 text-sm text-slate-400">Last updated: October 14, 2026</p>
+            <p class="mt-4 text-slate-300 text-lg max-w-3xl">Rumjahn Limited operates Health Data Exporter / Health Data AI Analyzer for iPhone and iPad, Health Data AI Analyzer for Mac, and AppleHealthData.com. This Privacy Policy explains how these apps handle your data.</p>
+            <p class="mt-3 text-sm text-slate-400">Last updated: December 8, 2026</p>
         </header>
 
         <section class="glass rounded-3xl p-6 sm:p-8 mb-8 border border-emerald-400/20 leading-7 text-slate-200">
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">Short answer</p>
             <h2 class="mt-3 text-2xl font-bold text-white">Does AppleHealthData.com sell your Apple Health data?</h2>
             <p class="mt-3"><strong>No.</strong> We do not sell your health data and we do not use it for advertising. The apps use Apple Health data only for exports, transfers, charts, summaries, local analysis, and optional AI analysis that you explicitly request.</p>
-            <p class="mt-3">Core export and analysis workflows run on your device by default. Data is sent outside your device only when you configure a destination, enable a sync or delivery feature, or approve a cloud AI analysis prompt.</p>
+            <p class="mt-3">Core export and analysis workflows run on your device by default. Data is sent outside your device only when you explicitly share a file, configure a destination, enable a sync or delivery feature, or approve a cloud AI analysis prompt.</p>
         </section>
 
         <section class="glass rounded-3xl p-8 sm:p-10 space-y-8 leading-7 text-slate-300">
@@ -116,7 +116,16 @@
             </div>
 
             <div>
-                <h2 class="text-2xl font-bold text-white">AI analysis and third-party providers</h2>
+                <h2 class="text-2xl font-bold text-white">iPhone and iPad: exporting to other apps</h2>
+                <p class="mt-3">The iPhone and iPad “Export to AI apps” feature creates health-latest.json locally on your device. It does not connect an AI account or call a built-in AI analysis service. Creating the file does not upload it to Rumjahn Limited, OpenAI, Anthropic, Google or OpenRouter.</p>
+                <p class="mt-3">The summary covers up to the last 90 days and can include steps, sleep, workouts, heart rate, resting heart rate, heart rate variability and blood glucose, where readable through your Apple Health permissions. It includes available daily values, dates, units, sample counts, summary statistics, export date and time zone. This summary does not include weight, mood, your name or the complete raw Apple Health export.</p>
+                <p class="mt-3">You initiate sharing and choose the recipient in the system sharing interface. If you choose ChatGPT, OpenAI receives the shared file; if you choose Claude, Anthropic receives it; if you choose Gemini, Google receives it. If you choose another app, person or storage service, that destination receives it. You can save the file to Files or cancel without sending it to an AI service.</p>
+                <p class="mt-3">An external AI service may use a file you provide to answer your questions. Its privacy policy and your account settings determine processing, retention and any further use. Review the recipient’s terms before sharing: <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, and <a href="https://policies.google.com/privacy">Google</a>. Deleting your local export does not delete a copy already shared; use the recipient service’s deletion controls or contact that recipient.</p>
+                <p class="mt-3">Apple Health read permission is separate from permission to share an export. You control each file handoff. The optional Mac cloud-AI workflow below is separate from this iPhone/iPad file-export feature.</p>
+            </div>
+
+            <div>
+                <h2 class="text-2xl font-bold text-white">Mac: AI analysis and third-party providers</h2>
                 <p class="mt-3">Some features may let you run AI analysis on your health data. This is optional and only happens when you explicitly choose an AI analysis action inside the app.</p>
                 <p class="mt-3">Local AI providers such as Ollama, LM Studio, Jan, and LocalAI use localhost endpoints on your Mac. When you use a local provider, Health Data AI Analyzer sends the prompt and compact summary only to the local server address you configured.</p>
                 <p class="mt-3">If you choose a cloud AI provider, the app first shows an in-app permission prompt that identifies the recipient and describes the data that will be sent. Cloud AI requests send your written analysis request and a compact Health Data Summary generated from the imported Apple Health analysis. That summary may include selected metrics such as steps, distance, heart rate, resting heart rate, heart rate variability, sleep, weight, workouts, stress, body battery, VO2 max, date ranges, averages, totals, and trend aggregates. The raw Apple Health export file is not sent to AI providers.</p>
@@ -151,7 +160,7 @@
 
     <footer class="border-t border-white/5 bg-black py-10 mt-16">
         <div class="max-w-4xl mx-auto px-6 text-center text-sm text-slate-500">
-            <p>© 2026 Apple Health Data. Not affiliated with Apple Inc.</p>
+            <p>© 2026 Rumjahn Limited. Apple Health Data is not affiliated with Apple Inc.</p>
         </div>
     </footer>
 <div class="hd-site-credit"><a href="https://www.vividsites.app/" target="_blank" rel="noopener">Made by VividSites <span aria-hidden="true">↗</span></a></div>
