@@ -893,7 +893,11 @@
             event.stopPropagation();
         });
 
-        dropZone.addEventListener('click', () => {
+        dropZone.addEventListener('click', (event) => {
+            // Let links download/navigate and labels activate the input themselves.
+            if (event.target.closest('a, button, input, label')) {
+                return;
+            }
             fileInput.click();
         });
 
