@@ -505,6 +505,8 @@
                     <input type="file" id="file-upload" class="hidden" accept=".xml">
                     <p id="status" class="text-slate-400 mt-4">... or drop your <code>export.xml</code> file here</p>
                     <a id="download-link" class="hidden w-full mt-6 download-button text-white font-bold py-3 px-8 rounded-lg hover:bg-green-600 transition-all text-center">Download CSV</a>
+                    <p id="download-status" class="hidden mt-3 text-sm text-slate-300" role="status" aria-live="polite"></p>
+                    <a id="browser-download-link" class="hidden mt-2 text-sm text-rose-400 underline">Try browser download instead</a>
                     <div id="convert-success-card" class="hidden w-full mt-4 text-left rounded-2xl border border-white/10 bg-slate-950/80 p-4">
                         <p class="text-sm text-slate-300 leading-snug mb-3">Your file is ready. Want AI insights on sleep, HRV, workouts, and heart trends too? Get the companion app.</p>
                         <a href="/go/website.html?c=convert_tool_success" target="_blank" rel="noopener" data-cta-location="convert_success" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-rose-600 text-white font-bold py-3 px-5 sm:px-8 rounded-full hover:bg-rose-700 transition-all shadow-lg shadow-rose-600/20 text-sm sm:text-base">
@@ -842,10 +844,86 @@
         const fileInput = document.getElementById('file-upload');
         const statusDiv = document.getElementById('status');
         const downloadLink = document.getElementById('download-link');
+        const downloadStatus = document.getElementById('download-status');
+        const browserDownloadLink = document.getElementById('browser-download-link');
         const convertSuccessCard = document.getElementById('convert-success-card');
         const formatBtns = document.querySelectorAll('.format-btn');
 
         let selectedFormat = 'csv';
+        let convertedFile = null;
+        let isSaving = false;
+
+        const clearDownload = () => {
+            if (convertedFile) URL.revokeObjectURL(convertedFile.url);
+            convertedFile = null;
+            downloadLink.classList.add('hidden');
+            downloadLink.removeAttribute('href');
+            browserDownloadLink.classList.add('hidden');
+            browserDownloadLink.removeAttribute('href');
+            downloadStatus.classList.add('hidden');
+            downloadStatus.textContent = '';
+        };
+
+        const showDownloadStatus = (message) => {
+            downloadStatus.textContent = message;
+            downloadStatus.classList.remove('hidden');
+        };
+
+        downloadLink.addEventListener('click', async (event) => {
+            event.stopPropagation();
+            if (!convertedFile || isSaving) {
+                event.preventDefault();
+                return;
+            }
+
+            // Keep the native download link for browsers without a Save dialog API.
+            if (typeof window.showSaveFilePicker !== 'function') {
+                showDownloadStatus('Check your browser’s downloads or save prompt for your file.');
+                return;
+            }
+
+            event.preventDefault();
+            const file = convertedFile;
+            isSaving = true;
+            let writable;
+            showDownloadStatus('Choose where to save your file in the Save dialog.');
+            try {
+                // Open synchronously from the click, before any asynchronous work.
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: file.filename,
+                    types: [{
+                        description: formatLabels[file.format],
+                        accept: { [file.blob.type.split(';')[0]]: [formatExtensions[file.format]] }
+                    }]
+                });
+                writable = await handle.createWritable();
+                await writable.write(file.blob);
+                await writable.close();
+                if (convertedFile === file) {
+                    browserDownloadLink.classList.add('hidden');
+                    showDownloadStatus(`Saved ${handle.name}.`);
+                }
+            } catch (error) {
+                if (writable) {
+                    try { await writable.abort(); } catch (abortError) {}
+                }
+                if (convertedFile === file) {
+                    if (error.name === 'AbortError') {
+                        showDownloadStatus('Save canceled. Click Download to try again.');
+                    } else {
+                        showDownloadStatus('Could not save the file. Try again or use the browser download link below.');
+                        browserDownloadLink.classList.remove('hidden');
+                    }
+                }
+            } finally {
+                isSaving = false;
+            }
+        });
+
+        browserDownloadLink.addEventListener('click', (event) => {
+            event.stopPropagation();
+            showDownloadStatus('Check your browser’s downloads or save prompt for your file.');
+        });
 
         // Format selector
         formatBtns.forEach(btn => {
@@ -854,7 +932,7 @@
                 formatBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 selectedFormat = btn.dataset.format;
-                downloadLink.classList.add('hidden');
+                clearDownload();
                 convertSuccessCard.classList.add('hidden');
                 statusDiv.textContent = '... or drop your export.xml file here';
             });
@@ -864,7 +942,9 @@
         fileInput.addEventListener('change', (event) => {
             const files = event.target.files;
             if (files.length > 0) {
-                handleFile(files[0]);
+                const file = files[0];
+                fileInput.value = '';
+                handleFile(file);
             }
         });
 
@@ -948,6 +1028,7 @@
         const formatExtensions = { csv: '.csv', json: '.json', xlsx: '.xlsx' };
 
         const handleFile = (file) => {
+            clearDownload();
             if (!file || !file.name.endsWith('.xml')) {
                 statusDiv.textContent = 'Please select a valid export.xml file.';
                 return;
@@ -989,8 +1070,12 @@
                     }
 
                     const url = URL.createObjectURL(blob);
+                    const filename = 'converted-health-data' + formatExtensions[selectedFormat];
+                    convertedFile = { blob, url, filename, format: selectedFormat };
                     downloadLink.href = url;
-                    downloadLink.setAttribute('download', 'converted-health-data' + formatExtensions[selectedFormat]);
+                    downloadLink.setAttribute('download', filename);
+                    browserDownloadLink.href = url;
+                    browserDownloadLink.setAttribute('download', filename);
                     downloadLink.textContent = `Download ${formatLabels[selectedFormat]}`;
                     downloadLink.classList.remove('hidden');
                     convertSuccessCard.classList.remove('hidden');
