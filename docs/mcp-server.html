@@ -98,6 +98,81 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="/styles/apple-site.css" data-health-site-theme="apple-dark">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "MCP Server — Health Data Export & AI Analyzer",
+      "description": "Install and use the health-analyzer-mcp Model Context Protocol server with Claude Desktop, Cursor, and other MCP clients. Query your Apple Health data with natural language — 100% local.",
+      "url": "https://applehealthdata.com/docs/mcp-server.html",
+      "author": {
+        "@type": "Person",
+        "name": "Keith Rumjahn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Apple Health Data AI Analyzer",
+        "url": "https://applehealthdata.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "health-analyzer-mcp",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://applehealthdata.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://applehealthdata.com/docs/" },
+        { "@type": "ListItem", "position": 3, "name": "MCP Server", "item": "https://applehealthdata.com/docs/mcp-server.html" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the health-analyzer-mcp server do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "health-analyzer-mcp is a local Model Context Protocol (MCP) server that connects AI clients such as Claude Desktop and Cursor to the Health Data AI Analyzer Mac app's local API at 127.0.0.1:8765, letting you query your Apple Health metrics in natural language."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does health-analyzer-mcp upload my Apple Health data to the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The server connects only to loopback (127.0.0.1:8765) on your Mac, uses token-gated read-only endpoints, and has no public internet networking code. Only the specific tool response you ask your AI client to reason about is sent to your configured AI provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many tools does the Apple Health MCP server expose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It exposes 11 read-only tools annotated with readOnlyHint: true, including get_status, list_metrics, get_health_summary, get_steps, get_sleep, get_heart_rate, get_hrv, get_weight, get_workouts, get_vo2max, and get_daily_health_brief."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI clients work with health-analyzer-mcp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any MCP client that supports stdio transport works, including Claude Desktop, Claude Code, Cursor, OpenClaw, Cline, and Continue. Node.js 18 or newer is required to run npx -y health-analyzer-mcp."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 
@@ -287,6 +362,20 @@ for the coming week based on what you see.</code></pre>
                     <li><strong>Open source</strong> — the entire server is <a href="https://github.com/krumjahn/MacHealthAnalyzer/tree/main/mcp-server">~330 lines of MIT-licensed Node</a> on GitHub. Auditable in 10 minutes.</li>
                 </ul>
                 <p>The only data that ever leaves your Mac is whatever response your AI assistant asks to reason about — and only to the AI provider you've configured in your MCP client.</p>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <h3>What does the health-analyzer-mcp server do?</h3>
+                <p><code>health-analyzer-mcp</code> is a local Model Context Protocol (MCP) server that connects AI clients such as Claude Desktop and Cursor to the Health Data AI Analyzer Mac app&apos;s local API at <code>127.0.0.1:8765</code>, letting you query your Apple Health metrics in natural language.</p>
+
+                <h3>Does health-analyzer-mcp upload my Apple Health data to the cloud?</h3>
+                <p>No. The server connects only to loopback (<code>127.0.0.1:8765</code>) on your Mac, uses token-gated read-only endpoints, and has no public internet networking code. Only the specific tool response you ask your AI client to reason about is sent to your configured AI provider.</p>
+
+                <h3>How many tools does the Apple Health MCP server expose?</h3>
+                <p>It exposes 11 read-only tools annotated with <code>readOnlyHint: true</code>: <code>get_status</code>, <code>list_metrics</code>, <code>get_health_summary</code>, <code>get_steps</code>, <code>get_sleep</code>, <code>get_heart_rate</code>, <code>get_hrv</code>, <code>get_weight</code>, <code>get_workouts</code>, <code>get_vo2max</code>, and <code>get_daily_health_brief</code>.</p>
+
+                <h3>Which AI clients work with health-analyzer-mcp?</h3>
+                <p>Any MCP client that supports stdio transport works, including Claude Desktop, Claude Code, Cursor, OpenClaw, Cline, and Continue. Node.js 18 or newer is required to run <code>npx -y health-analyzer-mcp</code>.</p>
 
                 <h2>Resources</h2>
                 <ul>
